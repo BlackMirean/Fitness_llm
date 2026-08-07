@@ -1,0 +1,1712 @@
+[
+ {
+  "qi": 0,
+  "query": "legs are destroyed 2 days after squats is that normal or did i hurt something",
+  "cands": [
+   {
+    "doc_id": "wger-00668-00",
+    "first_seen": "bm25@6",
+    "title": "Sumo Squats",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00292-00",
+    "first_seen": "bm25@9",
+    "title": "Bodyweight Squat HD",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02744-01",
+    "first_seen": "minilm@3",
+    "title": "Effects of Loaded Plyometric Exercise on Post-Activation Performance Enhancement of Countermovement Jump in Sedentary Men",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00356-00",
+    "first_seen": "bm25@1",
+    "title": "Pause Hack Squats",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 1,
+  "query": "how much protein do i actually need per day if im 80kg and lifting 4 times a week",
+  "cands": [
+   {
+    "doc_id": "euro-02236-00",
+    "first_seen": "minilm@3",
+    "title": "Within-day protein distribution does not influence body composition responses during weight loss in resistance-training adults who are overweight",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02518-03",
+    "first_seen": "minilm@4",
+    "title": "The Role of Protein Intake and its Timing on Body Composition and Muscle Function in Healthy Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02241-01",
+    "first_seen": "minilm@6",
+    "title": "Nine weeks of supplementation with a multi-nutrient product augments gains in lean mass, strength, and muscular performance in resistance trained men",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02551-00",
+    "first_seen": "bm25@1",
+    "title": "A Preliminary Study of Nutrients Related to the Risk of Relative Energy Deficiency in Sport (RED-S) in Top-Performing Female Amateur Triathletes: Results from a Nutritional Assessment",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 2,
+  "query": "does creatine actually do anything or is it a waste of money",
+  "cands": [
+   {
+    "doc_id": "euro-02565-00",
+    "first_seen": "bm25@12",
+    "title": "Creatine monohydrate and conjugated linoleic acid improve strength and body composition following resistance exercise in older adults",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02255-03",
+    "first_seen": "bm25@19",
+    "title": "Creatine monohydrate for lean mass, strength, and bone density in postmenopausal women: a systematic review and meta-analysis",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02565-01",
+    "first_seen": "minilm@2",
+    "title": "Creatine monohydrate and conjugated linoleic acid improve strength and body composition following resistance exercise in older adults",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02509-00",
+    "first_seen": "bm25@3",
+    "title": "Cyclocreatine treatment improves cognition in mice with creatine transporter deficiency",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 3,
+  "query": "can i build muscle and lose fat at the same time",
+  "cands": [
+   {
+    "doc_id": "euro-02511-03",
+    "first_seen": "minilm@1",
+    "title": "Nutrition and Exercise Interventions to Improve Body Composition for Persons with Overweight or Obesity Near Retirement Age: A Systematic Review and Network Meta-Analysis of Randomized Controlled Trials",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00038-00",
+    "first_seen": "bm25@4",
+    "title": "Elliptical",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00181-00",
+    "first_seen": "bm25@5",
+    "title": "Alternating Biceps Curls With Dumbbell",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00450-01",
+    "first_seen": "bm25@7",
+    "title": "Treadmill Cardio",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 4,
+  "query": "my knee hurts when i squat deep should i stop squatting",
+  "cands": [
+   {
+    "doc_id": "euro-02900-00",
+    "first_seen": "bm25@2",
+    "title": "Effects of Anterior Knee Displacement During Squatting on Patellofemoral Joint Stress",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02428-02",
+    "first_seen": "bm25@8",
+    "title": "Discriminative efficacy and comparative analysis of functional performance tests for lower-limb injuries in Chinese elite female basketball athletes: a pilot cross-sectional study",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00292-00",
+    "first_seen": "minilm@6",
+    "title": "Bodyweight Squat HD",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02905-02",
+    "first_seen": "minilm@7",
+    "title": "Effects of neuromuscular training on pain intensity and self-reported functionality for patellofemoral pain syndrome in runners: study protocol for a randomized controlled clinical trial",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 5,
+  "query": "how many sets per muscle group per week is enough to grow",
+  "cands": [
+   {
+    "doc_id": "euro-02155-02",
+    "first_seen": "bm25@1",
+    "title": "Effects of a Modified German Volume Training Program on Muscular Hypertrophy and Strength",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02155-01",
+    "first_seen": "bm25@3",
+    "title": "Effects of a Modified German Volume Training Program on Muscular Hypertrophy and Strength",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02803-01",
+    "first_seen": "bm25@7",
+    "title": "Chronic and Residual Effects of a Two-Week Foam Rolling Intervention on Ankle Flexibility and Dynamic Balance",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02155-00",
+    "first_seen": "bm25@9",
+    "title": "Effects of a Modified German Volume Training Program on Muscular Hypertrophy and Strength",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 6,
+  "query": "should i rest 1 minute or 3 minutes between sets if i want size",
+  "cands": [
+   {
+    "doc_id": "euro-02306-00",
+    "first_seen": "bm25@5",
+    "title": "The effects of interset rest on adaptation to 7 weeks of explosive training in young soccer players",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02306-01",
+    "first_seen": "bm25@7",
+    "title": "The effects of interset rest on adaptation to 7 weeks of explosive training in young soccer players",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02755-01",
+    "first_seen": "minilm@4",
+    "title": "Delayed potentiation effect after high-load resistance priming: Effects of rest-redistribution set structures on athletic performance",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02742-01",
+    "first_seen": "bm25@1",
+    "title": "Correlations between Repeated Use of Dry Sauna for 4 x 10 Minutes, Physiological Parameters, Anthropometric Features, and Body Composition in Young Sedentary and Overweight Men: Health Implications",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 7,
+  "query": "is coffee before the gym actually helping or is it placebo",
+  "cands": [
+   {
+    "doc_id": "euro-02593-00",
+    "first_seen": "bm25@1",
+    "title": "The effect of an acute ingestion of Turkish coffee on reaction time and time trial performance",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02596-00",
+    "first_seen": "bm25@13",
+    "title": "Performance during a 20-km cycling time-trial after caffeine ingestion",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02616-02",
+    "first_seen": "minilm@7",
+    "title": "Effects of Different Caffeine Dosages on Maximal Physical Performance and Potential Side Effects in Low-Consumer Female Athletes: Morning vs. Evening Administration",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02589-02",
+    "first_seen": "bm25@2",
+    "title": "Thermogenic effect from nutritionally enriched coffee consumption",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 8,
+  "query": "whats a high protein food thats not chicken breast",
+  "cands": [
+   {
+    "doc_id": "usda-01916-00",
+    "first_seen": "bm25@1",
+    "title": "Chicken breast tenders, breaded, uncooked",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-01540-00",
+    "first_seen": "bm25@2",
+    "title": "Oscar Mayer, Chicken Breast (honey glazed)",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-01248-00",
+    "first_seen": "bm25@4",
+    "title": "KFC, Fried Chicken, ORIGINAL RECIPE, Breast, meat and skin with breading",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-02054-00",
+    "first_seen": "bm25@7",
+    "title": "Fast Foods, Fried Chicken, Breast, meat only, skin and breading removed",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 9,
+  "query": "stretching before lifting good or bad",
+  "cands": [
+   {
+    "doc_id": "euro-02473-00",
+    "first_seen": "bm25@3",
+    "title": "Neuromuscular and balance adaptations following acute stretching exercise: a randomized control trial",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02804-00",
+    "first_seen": "bm25@9",
+    "title": "Acute effects of foam rolling and dynamic stretching on angle-specific change of direction ability, flexibility and reactive strength in male basketball players",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02802-00",
+    "first_seen": "bm25@11",
+    "title": "The comparison between foam rolling either combined with static or dynamic stretching on knee extensors' function and structure",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02805-01",
+    "first_seen": "bm25@14",
+    "title": "The effects of 8 weeks of dynamic hamstring stretching or nordic hamstring exercises on balance, range of motion, agility, and muscle performance among male soccer players with hamstring shortness: a randomized controlled trial",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 10,
+  "query": "does foam rolling actually do anything for sore muscles",
+  "cands": [
+   {
+    "doc_id": "euro-02661-00",
+    "first_seen": "bm25@1",
+    "title": "The Training Effects of Foam Rolling on Core Strength Endurance, Balance, Muscle Performance and Range of Motion: A Randomized Controlled Trial",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02661-02",
+    "first_seen": "bm25@13",
+    "title": "The Training Effects of Foam Rolling on Core Strength Endurance, Balance, Muscle Performance and Range of Motion: A Randomized Controlled Trial",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02801-02",
+    "first_seen": "bm25@20",
+    "title": "Comparative Efficacy of Vibration foam Rolling and Cold Water Immersion in Amateur Basketball Players after a Simulated Load of Basketball Game",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02802-02",
+    "first_seen": "minilm@8",
+    "title": "The comparison between foam rolling either combined with static or dynamic stretching on knee extensors' function and structure",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 11,
+  "query": "i only sleep 5 hours a night will that kill my gains",
+  "cands": [
+   {
+    "doc_id": "euro-02767-00",
+    "first_seen": "bm25@1",
+    "title": "Single-Night Sleep Extension Enhances Morning Physical and Cognitive Performance Across Time of Day in Physically Active University Students: A Randomized Crossover Study",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02767-01",
+    "first_seen": "bm25@10",
+    "title": "Single-Night Sleep Extension Enhances Morning Physical and Cognitive Performance Across Time of Day in Physically Active University Students: A Randomized Crossover Study",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03130-01",
+    "first_seen": "bm25@18",
+    "title": "Later circadian timing of food intake is associated with increased body fat",
+    "category": "body_composition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02753-02",
+    "first_seen": "minilm@3",
+    "title": "Improved sleep and heart rate stability with low-dose melatonin in young male athletes following exhaustive exercise",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 12,
+  "query": "should i do cardio after weights or before",
+  "cands": [
+   {
+    "doc_id": "wger-00154-00",
+    "first_seen": "bm25@1",
+    "title": "Cycling cardio session",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00453-00",
+    "first_seen": "bm25@3",
+    "title": "Stationary bike cardio",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00031-00",
+    "first_seen": "bm25@4",
+    "title": "Zone 2 Running",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00450-00",
+    "first_seen": "bm25@7",
+    "title": "Treadmill Cardio",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 13,
+  "query": "am i overtraining always tired and my lifts are going down",
+  "cands": [
+   {
+    "doc_id": "euro-02769-02",
+    "first_seen": "minilm@3",
+    "title": "Training Load, Neuromuscular Fatigue, and Well-Being of Elite Male Volleyball Athletes During an In-Season Mesocycle",
+    "category": "recovery",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02155-02",
+    "first_seen": "bm25@1",
+    "title": "Effects of a Modified German Volume Training Program on Muscular Hypertrophy and Strength",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "wger-00660-00",
+    "first_seen": "bm25@2",
+    "title": "Sitting Calf Raises",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "wger-00645-00",
+    "first_seen": "bm25@3",
+    "title": "Pull-ups",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 14,
+  "query": "im 45 is it too late to start lifting weights",
+  "cands": [
+   {
+    "doc_id": "wger-00618-00",
+    "first_seen": "bm25@6",
+    "title": "Hammer Curls",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02191-00",
+    "first_seen": "minilm@1",
+    "title": "Moderate-Load Muscular Endurance Strength Training Did Not Improve Peak Power or Functional Capacity in Older Men and Women",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02335-01",
+    "first_seen": "minilm@3",
+    "title": "Block strength training based on age-related functional consequences in older women",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02888-01",
+    "first_seen": "minilm@4",
+    "title": "A Novel Low-Impact Resistance Exercise Program Increases Strength and Balance in Females Irrespective of Menopause Status",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 15,
+  "query": "is it safe to lift weights while pregnant",
+  "cands": [
+   {
+    "doc_id": "wger-00618-00",
+    "first_seen": "bm25@1",
+    "title": "Hammer Curls",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00625-00",
+    "first_seen": "bm25@4",
+    "title": "Lateral-to-Front Raises",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00293-00",
+    "first_seen": "bm25@16",
+    "title": "Zottman curl",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02358-03",
+    "first_seen": "bm25@2",
+    "title": "A randomised controlled trial of artemether-lumefantrine versus artesunate for uncomplicated plasmodium falciparum treatment in pregnancy",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 16,
+  "query": "my kid is 14 can he start weight training or will it stunt his growth",
+  "cands": [
+   {
+    "doc_id": "euro-02446-01",
+    "first_seen": "minilm@1",
+    "title": "Advances in paediatric strength assessment: changing our perspective on strength development",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02446-02",
+    "first_seen": "minilm@2",
+    "title": "Advances in paediatric strength assessment: changing our perspective on strength development",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02446-03",
+    "first_seen": "minilm@3",
+    "title": "Advances in paediatric strength assessment: changing our perspective on strength development",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02446-00",
+    "first_seen": "minilm@4",
+    "title": "Advances in paediatric strength assessment: changing our perspective on strength development",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 17,
+  "query": "does lifting help with type 2 diabetes and blood sugar",
+  "cands": [
+   {
+    "doc_id": "euro-02107-02",
+    "first_seen": "minilm@1",
+    "title": "Strength training improves muscle quality and insulin sensitivity in Hispanic older adults with type 2 diabetes",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02107-00",
+    "first_seen": "minilm@2",
+    "title": "Strength training improves muscle quality and insulin sensitivity in Hispanic older adults with type 2 diabetes",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02107-01",
+    "first_seen": "minilm@3",
+    "title": "Strength training improves muscle quality and insulin sensitivity in Hispanic older adults with type 2 diabetes",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-03098-02",
+    "first_seen": "bm25@2",
+    "title": "Effects of Whole Body Vibration on Glycemic Indices and Peripheral Blood Flow in Type II Diabetic Patients",
+    "category": "special_population",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 18,
+  "query": "lower back hurts after deadlifts what am i doing wrong",
+  "cands": [
+   {
+    "doc_id": "wger-00074-01",
+    "first_seen": "bm25@1",
+    "title": "Kettlebell deadlifts",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00605-00",
+    "first_seen": "bm25@4",
+    "title": "Deadlifts",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00603-01",
+    "first_seen": "bm25@15",
+    "title": "Deficit Deadlift",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00350-00",
+    "first_seen": "bm25@16",
+    "title": "Cobra Stretch",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 19,
+  "query": "my achilles is sore when i run what should i do about it",
+  "cands": [
+   {
+    "doc_id": "wger-00196-00",
+    "first_seen": "bm25@12",
+    "title": "Exercise Band Plantarflexion",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02430-00",
+    "first_seen": "minilm@9",
+    "title": "Effects of tape and Kinesiotape on ankle range of motion, Single Leg Drop Jump and balance after running-induced fatigue: a cross-over clinical trial",
+    "category": "exercise_technique",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02868-00",
+    "first_seen": "bm25@1",
+    "title": "Strenuous Treadmill Running Induces a Chondrocyte Phenotype in Rat Achilles Tendons",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "euro-02865-00",
+    "first_seen": "bm25@2",
+    "title": "Comparison of Dominant and Non-Dominant Muscle Function Recovery and Limb Symmetry After Achilles Tendon Repair: A Retrospective Study",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 20,
+  "query": "kneecap pain going down stairs after leg day",
+  "cands": [
+   {
+    "doc_id": "euro-02874-01",
+    "first_seen": "bm25@1",
+    "title": "Effects of Core Neuromuscular Training on Pain, Balance, and Functional Performance in Women With Patellofemoral Pain Syndrome: A Clinical Trial",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02928-02",
+    "first_seen": "bm25@4",
+    "title": "Effectiveness of combining a proximal strengthening exercise program and foot orthosis on pain and performance among women with patellofemoral pain syndrome and a pronated foot: study protocol for a randomized clinical trial",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02929-00",
+    "first_seen": "bm25@7",
+    "title": "Pain and disability were related to Y-balance test but not with proprioception acuity and single-leg triple-hop test in patients with patellofemoral pain: A cross-sectional study",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02904-00",
+    "first_seen": "bm25@12",
+    "title": "Improvements in Lower-Extremity Function Following a Rehabilitation Program With Patterned Electrical Neuromuscular Stimulation in Females With Patellofemoral Pain: A Randomized Controlled Trial",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 21,
+  "query": "rotator cuff hurts what exercises can i still do",
+  "cands": [
+   {
+    "doc_id": "wger-00113-00",
+    "first_seen": "bm25@1",
+    "title": "Lying Rotator Cuff Exercise",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00615-01",
+    "first_seen": "bm25@6",
+    "title": "Front Raises",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02148-01",
+    "first_seen": "bm25@9",
+    "title": "SHOULDER EXTERNAL ROTATOR ECCENTRIC TRAINING VERSUS GENERAL SHOULDER EXERCISE FOR SUBACROMIAL PAIN SYNDROME: A RANDOMIZED CONTROLLED TRIAL",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00332-00",
+    "first_seen": "bm25@10",
+    "title": "Dumbbell Shoulder Rotations",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 22,
+  "query": "i have high blood pressure is heavy lifting dangerous for me",
+  "cands": [
+   {
+    "doc_id": "euro-02300-00",
+    "first_seen": "bm25@1",
+    "title": "Effects of high vs moderate-intensity intermittent training on functionality, resting heart rate and blood pressure of elderly women",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02282-02",
+    "first_seen": "bm25@8",
+    "title": "Different exercise training modalities produce similar endothelial function improvements in individuals with prehypertension or hypertension: a randomized clinical trial Exercise, endothelium and blood pressure",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02282-00",
+    "first_seen": "bm25@11",
+    "title": "Different exercise training modalities produce similar endothelial function improvements in individuals with prehypertension or hypertension: a randomized clinical trial Exercise, endothelium and blood pressure",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02282-01",
+    "first_seen": "bm25@16",
+    "title": "Different exercise training modalities produce similar endothelial function improvements in individuals with prehypertension or hypertension: a randomized clinical trial Exercise, endothelium and blood pressure",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 23,
+  "query": "whats RPE and how do i use it to pick weights",
+  "cands": [
+   {
+    "doc_id": "euro-02328-01",
+    "first_seen": "bm25@18",
+    "title": "Effect of the Repetitions-In-Reserve Resistance Training Strategy on Bench Press Performance, Perceived Effort, and Recovery in Trained Men",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00391-01",
+    "first_seen": "bm25@1",
+    "title": "Ball Slams",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "wger-00625-00",
+    "first_seen": "bm25@2",
+    "title": "Lateral-to-Front Raises",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "wger-00128-00",
+    "first_seen": "bm25@3",
+    "title": "Tricep Dumbbell Kickback",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 24,
+  "query": "do i need to train to failure on every set",
+  "cands": [
+   {
+    "doc_id": "euro-02328-02",
+    "first_seen": "minilm@6",
+    "title": "Effect of the Repetitions-In-Reserve Resistance Training Strategy on Bench Press Performance, Perceived Effort, and Recovery in Trained Men",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02169-00",
+    "first_seen": "bm25@2",
+    "title": "The effects of resistance training to near failure on strength, hypertrophy, and motor unit adaptations in previously trained adults",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02328-01",
+    "first_seen": "bm25@5",
+    "title": "Effect of the Repetitions-In-Reserve Resistance Training Strategy on Bench Press Performance, Perceived Effort, and Recovery in Trained Men",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02169-01",
+    "first_seen": "bm25@10",
+    "title": "The effects of resistance training to near failure on strength, hypertrophy, and motor unit adaptations in previously trained adults",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 25,
+  "query": "how much weight should i add each week without overdoing it",
+  "cands": [
+   {
+    "doc_id": "wger-00113-00",
+    "first_seen": "bm25@3",
+    "title": "Lying Rotator Cuff Exercise",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02716-01",
+    "first_seen": "bm25@1",
+    "title": "Near Add Power of Glaucoma Patients with Early Presbyopia",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "wger-00177-00",
+    "first_seen": "bm25@2",
+    "title": "Rest (for timed workouts)",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "euro-02716-00",
+    "first_seen": "bm25@4",
+    "title": "Near Add Power of Glaucoma Patients with Early Presbyopia",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 26,
+  "query": "full range of motion or partial reps for muscle growth",
+  "cands": [
+   {
+    "doc_id": "wger-00539-00",
+    "first_seen": "bm25@1",
+    "title": "Pec Deck",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00386-01",
+    "first_seen": "bm25@2",
+    "title": "Overhead Triceps Extension",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00703-01",
+    "first_seen": "bm25@3",
+    "title": "Barbell Full Squat",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00009-01",
+    "first_seen": "bm25@16",
+    "title": "Curl De Muñeca Con Barra",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 27,
+  "query": "does bench press actually hit the chest more than the shoulders",
+  "cands": [
+   {
+    "doc_id": "wger-00580-00",
+    "first_seen": "bm25@15",
+    "title": "Bench Press",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00577-00",
+    "first_seen": "bm25@19",
+    "title": "Benchpress Dumbbells",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00564-00",
+    "first_seen": "minilm@9",
+    "title": "Legend Chest Press",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00690-00",
+    "first_seen": "bm25@2",
+    "title": "Incline Bench Press - Dumbbell",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 28,
+  "query": "best ab exercise i can do at home with no equipment",
+  "cands": [
+   {
+    "doc_id": "wger-00602-00",
+    "first_seen": "minilm@7",
+    "title": "Crunches With Legs Up",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 3
+   },
+   {
+    "doc_id": "wger-00419-00",
+    "first_seen": "bm25@1",
+    "title": "Ab wheel",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00363-00",
+    "first_seen": "bm25@4",
+    "title": "Butterfly Sit Up",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02250-02",
+    "first_seen": "bm25@18",
+    "title": "Effects of an 8-week minimal-dose home-based eccentric exercise program on physical health and exercise adherence",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 29,
+  "query": "how do i do a romanian deadlift properly",
+  "cands": [
+   {
+    "doc_id": "wger-00679-00",
+    "first_seen": "bm25@1",
+    "title": "Romanian Deadlift",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00156-00",
+    "first_seen": "bm25@2",
+    "title": "Dumbbell Romanian Deadlift",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00372-00",
+    "first_seen": "bm25@3",
+    "title": "Barbell Romanian Deadlift (RDL)",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00603-01",
+    "first_seen": "bm25@4",
+    "title": "Deficit Deadlift",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 30,
+  "query": "what muscles does a kettlebell swing actually work",
+  "cands": [
+   {
+    "doc_id": "wger-00011-00",
+    "first_seen": "bm25@1",
+    "title": "Kettlebell Swing",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00628-00",
+    "first_seen": "bm25@2",
+    "title": "Kettlebell Swings",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00628-01",
+    "first_seen": "bm25@3",
+    "title": "Kettlebell Swings",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00287-00",
+    "first_seen": "bm25@5",
+    "title": "Double Kettlebell Front Squat",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 31,
+  "query": "how much water should i be drinking when i train",
+  "cands": [
+   {
+    "doc_id": "euro-02699-01",
+    "first_seen": "bm25@7",
+    "title": "Provision of instructions to drink ad libitum or according to thirst sensation: impact during 120 km of cycling in the heat in men",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02684-00",
+    "first_seen": "bm25@11",
+    "title": "Factors Associated with Pre-Event Hydration Status and Drinking Behavior of Middle-Aged Cyclists",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02699-00",
+    "first_seen": "bm25@12",
+    "title": "Provision of instructions to drink ad libitum or according to thirst sensation: impact during 120 km of cycling in the heat in men",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02658-02",
+    "first_seen": "bm25@15",
+    "title": "Water balance and salt losses in competitive football",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 32,
+  "query": "should i take vitamin d in winter as a lifter",
+  "cands": [
+   {
+    "doc_id": "euro-02715-00",
+    "first_seen": "bm25@1",
+    "title": "Effects of vitamin D supplementation during autumn and winter on blood biomarkers and physical performance in runners and non runners",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02302-00",
+    "first_seen": "minilm@2",
+    "title": "Supplemental vitamin D enhances the recovery in peak isometric force shortly after intense exercise",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02715-01",
+    "first_seen": "bm25@6",
+    "title": "Effects of vitamin D supplementation during autumn and winter on blood biomarkers and physical performance in runners and non runners",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03185-00",
+    "first_seen": "bm25@17",
+    "title": "Randomized controlled trial of vitamin D supplementation in older people to optimize bone health",
+    "category": "body_composition",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 33,
+  "query": "is fish oil worth it for sore muscles",
+  "cands": [
+   {
+    "doc_id": "euro-02491-00",
+    "first_seen": "bm25@2",
+    "title": "Fish oil-derived n-3 PUFA therapy increases muscle mass and function in healthy older adults",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02491-02",
+    "first_seen": "bm25@6",
+    "title": "Fish oil-derived n-3 PUFA therapy increases muscle mass and function in healthy older adults",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02710-02",
+    "first_seen": "bm25@13",
+    "title": "Are There Benefits from the Use of Fish Oil Supplements in Athletes? A Systematic Review",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02723-03",
+    "first_seen": "minilm@3",
+    "title": "Effects of Short-Term Docosahexaenoic Acid Supplementation on Markers of Inflammation after Eccentric Strength Exercise in Women",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 34,
+  "query": "is it better to eat all my protein in one meal or spread it out",
+  "cands": [
+   {
+    "doc_id": "euro-02640-04",
+    "first_seen": "minilm@2",
+    "title": "Meals Containing Equivalent Total Protein from Foods Providing Complete, Complementary, or Incomplete Essential Amino Acid Profiles do not Differentially Affect 24-h Skeletal Muscle Protein Synthesis in Healthy, Middle-Aged Women",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02536-02",
+    "first_seen": "bm25@14",
+    "title": "Essential amino acid-enriched whey enhances post-exercise whole-body protein balance during energy deficit more than iso-nitrogenous whey or a mixed-macronutrient meal: a randomized, crossover study",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02640-02",
+    "first_seen": "minilm@1",
+    "title": "Meals Containing Equivalent Total Protein from Foods Providing Complete, Complementary, or Incomplete Essential Amino Acid Profiles do not Differentially Affect 24-h Skeletal Muscle Protein Synthesis in Healthy, Middle-Aged Women",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-02640-01",
+    "first_seen": "minilm@3",
+    "title": "Meals Containing Equivalent Total Protein from Foods Providing Complete, Complementary, or Incomplete Essential Amino Acid Profiles do not Differentially Affect 24-h Skeletal Muscle Protein Synthesis in Healthy, Middle-Aged Women",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 35,
+  "query": "carb loading before a long run how does that work",
+  "cands": [
+   {
+    "doc_id": "euro-02564-00",
+    "first_seen": "minilm@3",
+    "title": "From Metabolism to Medals: Contemporary Perspectives and Revisiting Carbohydrate Guidelines for Fueling Endurance Athletes during Exercise",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03230-02",
+    "first_seen": "bm25@1",
+    "title": "A novel flexible CO 2 gas sensor based on polyvinyl alcohol/yttrium oxide nanocomposite films",
+    "category": "body_composition",
+    "source": "europepmc",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "wger-00681-00",
+    "first_seen": "bm25@2",
+    "title": "Run - Interval Training",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   },
+   {
+    "doc_id": "euro-02714-00",
+    "first_seen": "bm25@3",
+    "title": "Effects of Prolonged Whey Protein Supplementation and Resistance Training on Biomarkers of Vitamin B12 Status: A 1-Year Randomized Intervention in Healthy Older Adults (the CALM Study)",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 36,
+  "query": "how accurate are those body fat scales that use electric current",
+  "cands": [
+   {
+    "doc_id": "euro-03143-01",
+    "first_seen": "bm25@17",
+    "title": "Foot-to-foot bioelectrical impedance analysis: a valuable tool for the measurement of body composition in children",
+    "category": "body_composition",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02958-03",
+    "first_seen": "bm25@5",
+    "title": "Smartphone camera based assessment of adiposity: a validation study",
+    "category": "special_population",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03150-01",
+    "first_seen": "bm25@11",
+    "title": "Prediction of body fat in 12-y-old African American and white children: evaluation of methods",
+    "category": "body_composition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03175-01",
+    "first_seen": "minilm@1",
+    "title": "Measuring body fatness in children and young adults: comparison of bioelectric impedance analysis, total body electrical conductivity, and dual-energy X-ray absorptiometry",
+    "category": "body_composition",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 37,
+  "query": "i lose weight then gain it all back what actually works long term",
+  "cands": [
+   {
+    "doc_id": "euro-02932-02",
+    "first_seen": "minilm@2",
+    "title": "Obesity Management in Adults: A Review",
+    "category": "injury_contraindication",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02650-01",
+    "first_seen": "bm25@3",
+    "title": "Nonnutritive sweetener consumption in humans: effects on appetite and food intake and their putative mechanisms",
+    "category": "nutrition",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03069-01",
+    "first_seen": "bm25@6",
+    "title": "Dietary macronutrients and food consumption as determinants of long-term weight change in adult populations: a systematic literature review",
+    "category": "special_population",
+    "source": "europepmc",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "euro-03069-02",
+    "first_seen": "bm25@7",
+    "title": "Dietary macronutrients and food consumption as determinants of long-term weight change in adult populations: a systematic literature review",
+    "category": "special_population",
+    "source": "europepmc",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 38,
+  "query": "does running kill my leg gains if i lift the same day",
+  "cands": [
+   {
+    "doc_id": "euro-02147-01",
+    "first_seen": "bm25@2",
+    "title": "Order of same-day concurrent training influences some indices of power development, but not strength, lean mass, or aerobic fitness in healthy, moderately-active men after 9 weeks of training",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02147-00",
+    "first_seen": "bm25@6",
+    "title": "Order of same-day concurrent training influences some indices of power development, but not strength, lean mass, or aerobic fitness in healthy, moderately-active men after 9 weeks of training",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00188-00",
+    "first_seen": "bm25@14",
+    "title": "Side Lying Hip Abduction",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "wger-00603-00",
+    "first_seen": "bm25@1",
+    "title": "Deficit Deadlift",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 0
+   }
+  ]
+ },
+ {
+  "qi": 39,
+  "query": "HIIT or steady state cardio for fat loss",
+  "cands": [
+   {
+    "doc_id": "euro-02300-02",
+    "first_seen": "bm25@15",
+    "title": "Effects of high vs moderate-intensity intermittent training on functionality, resting heart rate and blood pressure of elderly women",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02221-02",
+    "first_seen": "bm25@19",
+    "title": "Short-Term, Equipment-Free High Intensity Interval Training Elicits Significant Improvements in Cardiorespiratory Fitness Irrespective of Supervision in Early Adulthood",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02372-02",
+    "first_seen": "minilm@1",
+    "title": "Alternating high-intensity interval training and continuous training is efficacious in improving cardiometabolic health in obese middle-aged men",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "euro-02372-01",
+    "first_seen": "minilm@3",
+    "title": "Alternating high-intensity interval training and continuous training is efficacious in improving cardiometabolic health in obese middle-aged men",
+    "category": "training_programming",
+    "source": "europepmc",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 40,
+  "query": "how much protein is in an egg",
+  "cands": [
+   {
+    "doc_id": "usda-01949-00",
+    "first_seen": "bm25@3",
+    "title": "Egg, whole, cooked, hard-boiled",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 3
+   },
+   {
+    "doc_id": "usda-01597-00",
+    "first_seen": "bm25@1",
+    "title": "Egg, white, dried",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-00942-00",
+    "first_seen": "bm25@2",
+    "title": "Egg, white, raw, fresh",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-01391-00",
+    "first_seen": "bm25@4",
+    "title": "Egg, white, dried, stabilized, glucose reduced",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 41,
+  "query": "how many calories in 100g of dry oats",
+  "cands": [
+   {
+    "doc_id": "usda-01562-00",
+    "first_seen": "bm25@6",
+    "title": "Babyfood, cereal, oatmeal, with honey, dry",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-01990-00",
+    "first_seen": "minilm@4",
+    "title": "Cereals, QUAKER, Instant Oatmeal, Raisin and Spice, dry",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-01304-00",
+    "first_seen": "bm25@1",
+    "title": "Cereals ready-to-eat, POST, HONEY BUNCHES OF OATS, pecan bunches",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-01710-00",
+    "first_seen": "minilm@1",
+    "title": "Cereals, MALT-O-MEAL, original, plain, dry",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   }
+  ]
+ },
+ {
+  "qi": 42,
+  "query": "is peanut butter good for bulking",
+  "cands": [
+   {
+    "doc_id": "usda-01272-00",
+    "first_seen": "bm25@3",
+    "title": "Snacks, granola bars, hard, peanut butter",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-01372-00",
+    "first_seen": "bm25@8",
+    "title": "Peanut spread, reduced sugar",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-01155-00",
+    "first_seen": "minilm@9",
+    "title": "Peanuts, spanish, oil-roasted, without salt",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "usda-01906-00",
+    "first_seen": "minilm@14",
+    "title": "Peanuts, spanish, raw",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 43,
+  "query": "how do i do a proper push up for chest",
+  "cands": [
+   {
+    "doc_id": "wger-00661-00",
+    "first_seen": "bm25@5",
+    "title": "Side to Side Push Ups",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00002-00",
+    "first_seen": "bm25@7",
+    "title": "Wide Push-Up",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00174-00",
+    "first_seen": "bm25@10",
+    "title": "Push-Ups | Incline",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   },
+   {
+    "doc_id": "wger-00704-00",
+    "first_seen": "bm25@11",
+    "title": "Push-Up",
+    "category": "exercise_technique",
+    "source": "wger",
+    "llm_score": 2
+   }
+  ]
+ },
+ {
+  "qi": 44,
+  "query": "what should i eat to recover after a hard workout",
+  "cands": [
+   {
+    "doc_id": "usda-01272-00",
+    "first_seen": "bm25@4",
+    "title": "Snacks, granola bars, hard, peanut butter",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-01728-00",
+    "first_seen": "bm25@6",
+    "title": "Cereals ready-to-eat, Post, Waffle Crisp",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-01098-00",
+    "first_seen": "bm25@7",
+    "title": "Oscar Mayer, Salami (hard)",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   },
+   {
+    "doc_id": "usda-01860-00",
+    "first_seen": "bm25@8",
+    "title": "Cereals ready-to-eat, POST Bran Flakes",
+    "category": "nutrition_facts",
+    "source": "usda_fdc_sr_legacy",
+    "llm_score": 1
+   }
+  ]
+ }
+]

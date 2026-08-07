@@ -1,0 +1,488 @@
+{
+  "query_set": "synthetic",
+  "pipeline": "Hybrid-weighted(alpha=0.9) over BM25 + BAAI/bge-small-en-v1.5 (zero-shot) -> cross-encoder rerank of top-50 (models/ce_full_s20250804)",
+  "n_queries": 421,
+  "n_failures_at_recall5": 22,
+  "failure_rate": 0.0523,
+  "n_sampled_for_analysis": 22,
+  "sampling": "random.Random(20250804).sample, uniform over failures",
+  "deterministic_reranker_demotion_overrides": 17,
+  "taxonomy": {
+    "eval_set_defect": "the labelled gold is not actually the (uniquely) best answer: another retrieved passage answers the question as well or better, or the question is too generic for any single passage to be the right label, or the gold does not really answer its own question. NOT a retrieval error.",
+    "lexical_gap": "the query uses everyday/gym vocabulary and the gold uses clinical or academic vocabulary (or vice versa) with almost no shared terms, so nothing connected them.",
+    "wrong_chunk_same_document": "the system retrieved a DIFFERENT chunk of the SAME source document as the gold; the topic is right but the specific passage is not.",
+    "entity_confusion": "the query names a specific entity (a food, an exercise, a supplement) and the system returned a near-identical sibling entity (a different cut, a different preparation, a variant of the movement).",
+    "too_broad_query": "the query is under-specified, so dozens of corpus passages are equally plausible and the gold has no distinguishing signal.",
+    "needs_synthesis": "answering requires combining two or more passages, or a comparison the corpus only covers in pieces; no single chunk is a good answer.",
+    "corpus_gap": "the corpus simply does not contain a good answer, and the gold is only a weak/partial match that happened to be labelled.",
+    "reranker_demotion": "the gold WAS inside the first-stage top-5 and the cross-encoder pushed it out; the first stage was right and the reranker made it worse."
+  },
+  "counts": {
+    "reranker_demotion": 17,
+    "lexical_gap": 1,
+    "wrong_chunk_same_document": 4
+  },
+  "share": {
+    "reranker_demotion": 0.7727,
+    "wrong_chunk_same_document": 0.1818,
+    "lexical_gap": 0.0455
+  },
+  "eval_set_defect_share": 0.0,
+  "interpretation": "eval_set_defect is reported separately because it bounds how high any score on this benchmark can go: if X% of the remaining failures are label noise rather than retrieval errors, then roughly X% of the residual error is not fixable by a better retriever.",
+  "examples_per_label": {
+    "reranker_demotion": {
+      "query": "Does exercising at home with both cardio and weight training help people with heart issues do better in daily tasks?",
+      "gold_title": "Combined aerobic and resistance exercise program improves task performance in patients with heart failure",
+      "gold_text_head": "Combined aerobic and resistance exercise program improves task performance in patients with heart failure. Objectives To assess the effects of a home-based aerobic and resistance training program on the physical function of adults with New York Heart Association (NYHA) class II and III patients and ",
+      "final_rank_of_gold": 16,
+      "first_stage_rank_of_gold": 1,
+      "top1_returned": {
+        "doc_id": "euro-02131-03",
+        "title": "Combined aerobic and resistance exercise program improves task performance in patients with heart failure",
+        "text_head": "ch as the CS-PFP10 may provide additional insights into physical function in patients with HF that more commonly used exercise tests may not identify. Early detection of subtle changes that may signal declining physical function that are amenable to intervention potentially may slow further loss of "
+      },
+      "why": "The GOLD passage is from the same document but a different section, addressing the query comprehensively while the top 5 results are fragments of the same study without the full context provided in the GOLD passage."
+    },
+    "lexical_gap": {
+      "query": "Does eating more protein than recommended help in keeping muscle during extreme dieting?",
+      "gold_title": "Protein Intake Greater than the RDA Differentially Influences Whole-Body Lean Mass Responses to Purposeful Catabolic and Anabolic Stressors: A Systematic Review and Meta-analysis",
+      "gold_text_head": "n the RDA benefitted changes in lean mass relative to consuming the RDA [weighted mean difference (95% CI): 0.32 (0.01, 0.64) kg, n = 22 comparisons]. In the subgroup analyses, protein intakes greater than the RDA attenuated lean mass loss after ER [0.36 (0.06, 0.67) kg, n = 14], increased lean mass",
+      "final_rank_of_gold": 47,
+      "first_stage_rank_of_gold": 38,
+      "top1_returned": {
+        "doc_id": "euro-03138-02",
+        "title": "Perspective: Protein Requirements and Optimal Intakes in Aging: Are We Ready to Recommend More Than the Recommended Daily Allowance?",
+        "text_head": "d-1 and that there should be an emphasis on the intake of the amino acid leucine, which plays a central role in stimulating skeletal muscle anabolism. Critically, the often-cited potential negative effects of consuming higher protein intakes on renal and bone health are without a scientific foundati"
+      },
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that hinders retrieval."
+    },
+    "wrong_chunk_same_document": {
+      "query": "Can cyclists do as good if they think they're not hydrated enough, even if it's just a small amount lost?",
+      "gold_title": "Perceived dehydration impairs endurance cycling performance in the heat in active males",
+      "gold_text_head": "Perceived dehydration impairs endurance cycling performance in the heat in active males. Dehydration of >3 % body mass impairs endurance performance irrespective of the individual's knowledge of their hydration status, but whether knowledge of hydration status influences performance at lower levels ",
+      "final_rank_of_gold": 11,
+      "first_stage_rank_of_gold": 6,
+      "top1_returned": {
+        "doc_id": "euro-02702-00",
+        "title": "Mild dehydration does not alter acute changes in sweat electrolyte concentrations during exercise",
+        "text_head": "Mild dehydration does not alter acute changes in sweat electrolyte concentrations during exercise. The purpose of this study was to determine the effect of hydration status on the change in sweat sodium (Na + ), chloride (Cl - ), and potassium (K + ) concentrations during exercise-heat stress. Fifte"
+      },
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it addresses a different aspect of perceived dehydration's impact on cycling performance."
+    }
+  },
+  "all_labelled": [
+    {
+      "qid": "syn-0004",
+      "query": "Does exercising at home with both cardio and weight training help people with heart issues do better in daily tasks?",
+      "gold_doc_id": "euro-02131-00",
+      "gold_parent_id": "euro-02131",
+      "gold_category": "training_programming",
+      "final_rank": 16,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-02131-03",
+        "euro-02131-02",
+        "wger-00450-01",
+        "euro-02131-01",
+        "wger-00450-00"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document but a different section, addressing the query comprehensively while the top 5 results are fragments of the same study without the full context provided in the GOLD passage.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0018",
+      "query": "Does flywheel training build muscles differently than regular weightlifting?",
+      "gold_doc_id": "euro-02219-00",
+      "gold_parent_id": "euro-02219",
+      "gold_category": "training_programming",
+      "final_rank": 28,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-02219-01",
+        "euro-02133-00",
+        "euro-02219-03",
+        "euro-02324-02",
+        "euro-02238-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The system retrieved different chunks from the same document as the gold, where the top answers were parts of the text that discussed specific aspects like MVIT and 1RM rather than the comprehensive answer provided in the gold passage.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0028",
+      "query": "How does aging affect the stiffness of muscle tissue?",
+      "gold_doc_id": "euro-02281-01",
+      "gold_parent_id": "euro-02281",
+      "gold_category": "training_programming",
+      "final_rank": 7,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02281-00",
+        "euro-02122-01",
+        "euro-02151-02",
+        "euro-02232-01",
+        "euro-02454-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it addresses a different specific aspect of the topic, focusing on ECM contribution to muscle stiffness in aging.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0045",
+      "query": "Can working out improve how your body uses insulin more than just eating less?",
+      "gold_doc_id": "euro-02352-00",
+      "gold_parent_id": "euro-02352",
+      "gold_category": "training_programming",
+      "final_rank": 18,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-02382-00",
+        "euro-02502-03",
+        "euro-02394-02",
+        "euro-02502-02",
+        "euro-02352-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it addresses a different aspect and was not among the retrieved chunks.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0062",
+      "query": "Did any part of quality of life improve for stroke patients doing yoga?",
+      "gold_doc_id": "euro-02445-04",
+      "gold_parent_id": "euro-02445",
+      "gold_category": "exercise_technique",
+      "final_rank": 7,
+      "first_stage_rank": 5,
+      "top5": [
+        "euro-02445-01",
+        "euro-02445-07",
+        "euro-02445-06",
+        "euro-02445-03",
+        "euro-02445-05"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document but discusses a different aspect (memory domain) not covered in the top 5 which focus on other aspects like anxiety and balance.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0064",
+      "query": "Can yoga help stroke recovery?",
+      "gold_doc_id": "euro-02445-08",
+      "gold_parent_id": "euro-02445",
+      "gold_category": "exercise_technique",
+      "final_rank": 9,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02445-04",
+        "euro-02445-00",
+        "euro-02445-01",
+        "euro-02445-02",
+        "euro-02445-03"
+      ],
+      "label": "reranker_demotion",
+      "why": "The system retrieved different sections from the same document, missing the specific passage that directly addresses the effectiveness or safety of yoga for stroke rehabilitation.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0088",
+      "query": "Does eating more protein than recommended help in keeping muscle during extreme dieting?",
+      "gold_doc_id": "euro-02532-02",
+      "gold_parent_id": "euro-02532",
+      "gold_category": "nutrition",
+      "final_rank": 47,
+      "first_stage_rank": 38,
+      "top5": [
+        "euro-03138-02",
+        "euro-02163-01",
+        "euro-02514-03",
+        "euro-02514-02",
+        "euro-03138-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that hinders retrieval."
+    },
+    {
+      "qid": "syn-0089",
+      "query": "Can increasing calorie intake improve bones and periods for active women with irregular cycles?",
+      "gold_doc_id": "euro-02535-00",
+      "gold_parent_id": "euro-02535",
+      "gold_category": "nutrition",
+      "final_rank": 42,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02239-03",
+        "euro-02535-02",
+        "euro-03008-03",
+        "euro-02653-03",
+        "euro-02499-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The system retrieved a different chunk of the same source document as the gold, discussing similar topics but not directly answering the specific question about increasing calorie intake and its effects on bones and periods for active women with irregular cycles.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0101",
+      "query": "How does taking different amounts of curcumin affect recovery from tough runs?",
+      "gold_doc_id": "euro-02581-01",
+      "gold_parent_id": "euro-02581",
+      "gold_category": "nutrition",
+      "final_rank": 26,
+      "first_stage_rank": 3,
+      "top5": [
+        "euro-02581-00",
+        "euro-02581-02",
+        "euro-02581-03",
+        "euro-02604-00",
+        "euro-02741-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The system retrieved different chunks from the same document that discusses curcumin supplementation effects, but missed the specific passage about dose comparison which was labelled as GOLD.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0134",
+      "query": "Can cyclists do as good if they think they're not hydrated enough, even if it's just a small amount lost?",
+      "gold_doc_id": "euro-02693-00",
+      "gold_parent_id": "euro-02693",
+      "gold_category": "nutrition",
+      "final_rank": 11,
+      "first_stage_rank": 6,
+      "top5": [
+        "euro-02702-00",
+        "euro-02684-02",
+        "euro-02684-03",
+        "euro-02693-02",
+        "euro-02684-00"
+      ],
+      "label": "wrong_chunk_same_document",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it addresses a different aspect of perceived dehydration's impact on cycling performance."
+    },
+    {
+      "qid": "syn-0136",
+      "query": "How does drinking when you feel thirsty compare to just drinking as much as you want during long rides in hot weather?",
+      "gold_doc_id": "euro-02699-00",
+      "gold_parent_id": "euro-02699",
+      "gold_category": "nutrition",
+      "final_rank": 17,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02693-02",
+        "euro-02660-01",
+        "euro-02699-02",
+        "euro-02684-03",
+        "euro-02668-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it addresses a different aspect and was not among the retrieved chunks.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0157",
+      "query": "How much did knee strength at high speeds increase with and without blood flow restriction in athletes?",
+      "gold_doc_id": "euro-02786-01",
+      "gold_parent_id": "euro-02786",
+      "gold_category": "recovery",
+      "final_rank": 6,
+      "first_stage_rank": 7,
+      "top5": [
+        "euro-02922-01",
+        "euro-02914-02",
+        "euro-02115-01",
+        "euro-02786-02",
+        "euro-02914-01"
+      ],
+      "label": "wrong_chunk_same_document",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it addresses knee strength at high speeds specifically, which is not directly covered in the chunk provided in the top 5."
+    },
+    {
+      "qid": "syn-0178",
+      "query": "How does shoulder pain affect how much pressure your arm can take before it hurts?",
+      "gold_doc_id": "euro-02866-00",
+      "gold_parent_id": "euro-02866",
+      "gold_category": "injury_contraindication",
+      "final_rank": 18,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02432-02",
+        "wger-00615-01",
+        "euro-02477-01",
+        "wger-00527-01",
+        "euro-02875-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terms related to experimental pain responses, creating a significant lexical gap that prevents accurate retrieval.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "syn-0186",
+      "query": "How does injury history affect a runner's balance during runs?",
+      "gold_doc_id": "euro-02899-01",
+      "gold_parent_id": "euro-02899",
+      "gold_category": "injury_contraindication",
+      "final_rank": 6,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02899-00",
+        "euro-02926-01",
+        "euro-02430-00",
+        "euro-02329-01",
+        "euro-02899-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned passages, but it specifically addresses the impact of injury history on runners' balance, while the top 5 passages provided general information or different aspects not directly answering the specific query.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0199",
+      "query": "How many people actually started their assigned treatments after being picked for the study on diabetes?",
+      "gold_doc_id": "euro-02985-01",
+      "gold_parent_id": "euro-02985",
+      "gold_category": "special_population",
+      "final_rank": 11,
+      "first_stage_rank": 22,
+      "top5": [
+        "euro-03067-02",
+        "euro-02983-00",
+        "euro-02983-01",
+        "euro-03125-01",
+        "euro-02981-02"
+      ],
+      "label": "wrong_chunk_same_document",
+      "why": "The GOLD passage discusses participant randomization and treatment assignment, while the top 5 results focus on outcomes and comparisons of different interventions within the same study documents."
+    },
+    {
+      "qid": "syn-0211",
+      "query": "How does weight loss from gastric bypass affect diabetes recovery?",
+      "gold_doc_id": "euro-03070-01",
+      "gold_parent_id": "euro-03070",
+      "gold_category": "special_population",
+      "final_rank": 13,
+      "first_stage_rank": 3,
+      "top5": [
+        "euro-02983-02",
+        "euro-02116-00",
+        "euro-03054-01",
+        "euro-03124-00",
+        "euro-03024-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document but discusses a different aspect of weight loss post-gastric bypass and its relation to diabetes, rather than directly answering how weight loss affects diabetes recovery.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0217",
+      "query": "How often do people get low blood sugar after different kinds of weight loss surgeries?",
+      "gold_doc_id": "euro-03087-00",
+      "gold_parent_id": "euro-03087",
+      "gold_category": "special_population",
+      "final_rank": 13,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-03101-00",
+        "euro-03087-01",
+        "euro-03101-01",
+        "euro-03106-02",
+        "euro-03136-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The gold passage discusses hypoglycaemia after different bariatric surgeries, which aligns with the query, but the top 5 results from the system are from the same document and focus on insulin resistance or other aspects of bariatric surgery outcomes.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0224",
+      "query": "Does short-term intense workout have any impact on insulin resistance among young, mostly healthy guys?",
+      "gold_doc_id": "euro-03097-00",
+      "gold_parent_id": "euro-03097",
+      "gold_category": "special_population",
+      "final_rank": 45,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02221-01",
+        "euro-02382-00",
+        "euro-02500-00",
+        "euro-03097-01",
+        "euro-02207-02"
+      ],
+      "label": "reranker_demotion",
+      "why": "The system retrieved a different chunk of the same source document as the gold, discussing similar topics but not directly answering the specific question about short-term intense workout impact on insulin resistance among young healthy males.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0237",
+      "query": "Does body weight and BMI really show if someone is malnourished when they get to the hospital?",
+      "gold_doc_id": "euro-03161-00",
+      "gold_parent_id": "euro-03161",
+      "gold_category": "body_composition",
+      "final_rank": 12,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-03124-01",
+        "euro-03169-02",
+        "euro-02361-01",
+        "euro-03101-01",
+        "euro-03176-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The gold passage, while relevant, does not directly answer the user's specific question about body weight, BMI, and malnutrition in hospitals; instead, it discusses nutrition status indicators which are tangentially related but do not provide a clear, direct response to the query.",
+      "label_llm": "corpus_gap"
+    },
+    {
+      "qid": "syn-0248",
+      "query": "How does weight loss surgery affect cognitive function and brain structure?",
+      "gold_doc_id": "euro-03206-03",
+      "gold_parent_id": "euro-03206",
+      "gold_category": "body_composition",
+      "final_rank": 7,
+      "first_stage_rank": 3,
+      "top5": [
+        "euro-03206-00",
+        "euro-03206-01",
+        "euro-03206-02",
+        "euro-03235-00",
+        "euro-03235-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from the same document as some of the top 5 returned passages, but it was not among them; the system retrieved different chunks of the same source document.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0260",
+      "query": "How does eating when stressed connect to belly fat?",
+      "gold_doc_id": "euro-03244-00",
+      "gold_parent_id": "euro-03244",
+      "gold_category": "body_composition",
+      "final_rank": 11,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-03200-01",
+        "euro-03200-00",
+        "euro-03244-03",
+        "euro-03244-01",
+        "euro-02180-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The GOLD passage is from a document that discusses emotional eating's link to abdominal obesity, but the top 5 results include different sections of the same or similar documents without directly addressing the specific query about stress and belly fat connection.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "syn-0411",
+      "query": "How do I work my lats and traps using a cable machine?",
+      "gold_doc_id": "wger-00570-00",
+      "gold_parent_id": "wger-00570",
+      "gold_category": "exercise_technique",
+      "final_rank": 78,
+      "first_stage_rank": 78,
+      "top5": [
+        "wger-00417-00",
+        "wger-00030-00",
+        "wger-00471-00",
+        "wger-00492-00",
+        "wger-00627-00"
+      ],
+      "label": "wrong_chunk_same_document",
+      "why": "The GOLD passage is about a suitable exercise using a cable machine for lats and traps, but the system returned other exercises from the same or similar documents that do not specifically match the query's focus on working both lats and traps effectively."
+    }
+  ]
+}

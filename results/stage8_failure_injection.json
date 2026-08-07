@@ -1,0 +1,64 @@
+{
+  "n_cases": 7,
+  "n_pass": 7,
+  "n_fail": 0,
+  "note": "These are behavioural contracts for the degradation paths, not accuracy measurements. A FAIL here means the system does not degrade the way the app requires, and is reported as-is.",
+  "cases": [
+    {
+      "case": "1. malformed / non-JSON model output",
+      "injected_fault": "5 malformed responses: plain prose, truncated object, markdown fence, prose prefix, empty",
+      "required_behaviour": "never raise; return None for unrecoverable input and salvage the recoverable ones",
+      "observed": "no exception raised; 2/5 salvaged, 3/5 correctly reported as unparseable",
+      "pass": true,
+      "detail": "[{\"input\": \"not json at all\", \"parsed\": false}, {\"input\": \"{\\\"date\\\": \\\"2026-08-04\\\", \\\"workout\\\": {\", \"parsed\": false}, {\"input\": \"```json\\n{\\\"date\\\": \\\"2026-08-04\\\"}\\n```\", \"parsed\": true}, {\"input\": \"Here is your plan:\\n{\\\"date\\\":\\\"2026-08-04\\\",\", \"parsed\": true}, {\"input\": \"\", \"parsed\": false}]"
+    },
+    {
+      "case": "2. schema validation of unparseable / nonsense payloads",
+      "injected_fault": "validate None and an object with no required keys",
+      "required_behaviour": "produce a non-empty, human-readable error list instead of throwing",
+      "observed": "None -> 1 error(s); junk object -> 4 error(s)",
+      "pass": true,
+      "detail": "{\"none\": [\"response was not parseable JSON\"], \"junk\": [\"$: Additional properties are not allowed ('foo' was unexpected)\", \"$: 'date' is a required property\", \"$: 'workout' is a required property\"]}"
+    },
+    {
+      "case": "3. retrieval returns nothing usable",
+      "injected_fault": "a query with no lexical overlap, and a metadata filter that leaves 0 searchable chunks",
+      "required_behaviour": "return a (possibly all-zero-score) list rather than crashing; metrics must score an empty ranking as 0 rather than dividing by zero",
+      "observed": "gibberish query returned 10 candidates all with score 0.000; empty filter handled=True; metrics on an empty ranking = recall@5 0.0, ndcg@10 0.0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "case": "4. domain validator on degenerate plans",
+      "injected_fault": "None, {}, wrong-typed workout/nutrition, wrong-typed exercises",
+      "required_behaviour": "never throw, and mark every un-evaluable rule as SKIPPED rather than as a pass (otherwise a broken plan would look compliant)",
+      "observed": "no exception raised; every degenerate plan reported skipped rules = True; violations falsely reported = 0",
+      "pass": true,
+      "detail": "[{\"0\": [\"R1_weekly_volume\", \"R2_protein_g_per_kg\", \"R3_macro_consistency\"]}, {\"1\": [\"R1_weekly_volume\", \"R2_protein_g_per_kg\", \"R3_macro_consistency\"]}, {\"2\": [\"R1_weekly_volume\", \"R2_protein_g_per_kg\", \"R3_macro_consistency\"]}, {\"3\": [\"R1_weekly_volume\", \"R2_protein_g_per_kg\", \"R3_macro_consistency\"]}]"
+    },
+    {
+      "case": "5. validator never satisfied (real data from the stage-6 run)",
+      "injected_fault": "plans whose domain violations survive the repair loop",
+      "required_behaviour": "the loop must terminate at the configured max of 2 rounds and must surface the plan as non-compliant rather than shipping it silently",
+      "observed": "163/180 arm-D requests still violated a rule at the end; 0 exceeded the 2-round cap (must be 0); 6 ended up with MORE violations than they started with",
+      "pass": true,
+      "detail": "the app-side contract is: a plan that still fails validate_plan() is not written to the training log / food diary. On this run that would reject 90.6% of arm-D plans and fall back to the previous day's plan."
+    },
+    {
+      "case": "6. pathological plan -> bounded feedback",
+      "injected_fault": "a plan violating many rules at once (12 contraindicated heavy deadlifts on unavailable equipment, impossible macros)",
+      "required_behaviour": "detect the violations and cap the feedback message so the repair prompt cannot blow up the context window",
+      "observed": "40 violations across 7 rules; feedback message capped at 12 bullet lines / 1522 chars",
+      "pass": true,
+      "detail": "Your plan violates the following hard domain constraints. Fix ALL of them and return the corrected JSON object only.\n- [R1_weekly_volume] muscle 'quads': 108 sets today x 1 session(s)/week = 108 weekly sets > 20 (evidence band 10-20)\n- [R2_protein_g_per_kg] 30 g protein for 112.7 kg = 0.27 g/kg, outside [1.6, 2.2]\n- [R3_macro_consistency] 4x30 + 4x900 + 9x200 = 5520 kcal but plan reports 5000 kcal (10.4% off, limit 5%)\n- [R4_calorie_direction] goal=fat_loss, estimated TDEE=2488 kcal, allowed window 1866-2364 kcal, plan gives 5000 kcal (2.01 x TDEE)\n- [R5_injury_contraindication] 'Barbell Deadl"
+    },
+    {
+      "case": "7. field-completeness on a partial payload",
+      "injected_fault": "a plan with a valid workout but no nutrition block and missing per-exercise fields",
+      "required_behaviour": "score strictly between 0 and 1 (partial credit), not 1.0",
+      "observed": "field_completeness = 0.348",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,1787 @@
+[
+  {
+    "profile_id": "P000",
+    "age": 33,
+    "sex": "male",
+    "weight_kg": 112.7,
+    "height_cm": 177,
+    "activity_level": "sedentary",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 5,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 67.5,
+      "bench_press": 50.0,
+      "deadlift": 82.5,
+      "overhead_press": 30.0,
+      "barbell_row": 47.5
+    }
+  },
+  {
+    "profile_id": "P001",
+    "age": 20,
+    "sex": "female",
+    "weight_kg": 50.8,
+    "height_cm": 156,
+    "activity_level": "sedentary",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 6,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 22.5,
+      "bench_press": 15.0,
+      "deadlift": 27.5,
+      "overhead_press": 10.0,
+      "barbell_row": 15.0
+    }
+  },
+  {
+    "profile_id": "P002",
+    "age": 48,
+    "sex": "male",
+    "weight_kg": 67.7,
+    "height_cm": 179,
+    "activity_level": "sedentary",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 4,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 62.5,
+      "bench_press": 45.0,
+      "deadlift": 77.5,
+      "overhead_press": 30.0,
+      "barbell_row": 42.5
+    }
+  },
+  {
+    "profile_id": "P003",
+    "age": 52,
+    "sex": "female",
+    "weight_kg": 68.5,
+    "height_cm": 175,
+    "activity_level": "light",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 5,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 45.0,
+      "bench_press": 32.5,
+      "deadlift": 57.5,
+      "overhead_press": 20.0,
+      "barbell_row": 32.5
+    }
+  },
+  {
+    "profile_id": "P004",
+    "age": 38,
+    "sex": "male",
+    "weight_kg": 64.4,
+    "height_cm": 175,
+    "activity_level": "light",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 82.5,
+      "bench_press": 60.0,
+      "deadlift": 100.0,
+      "overhead_press": 37.5,
+      "barbell_row": 55.0
+    }
+  },
+  {
+    "profile_id": "P005",
+    "age": 38,
+    "sex": "female",
+    "weight_kg": 66.7,
+    "height_cm": 163,
+    "activity_level": "light",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 60.0,
+      "bench_press": 45.0,
+      "deadlift": 75.0,
+      "overhead_press": 27.5,
+      "barbell_row": 42.5
+    }
+  },
+  {
+    "profile_id": "P006",
+    "age": 21,
+    "sex": "male",
+    "weight_kg": 75.3,
+    "height_cm": 172,
+    "activity_level": "moderate",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 5,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 45.0,
+      "bench_press": 32.5,
+      "deadlift": 55.0,
+      "overhead_press": 20.0,
+      "barbell_row": 30.0
+    }
+  },
+  {
+    "profile_id": "P007",
+    "age": 38,
+    "sex": "female",
+    "weight_kg": 84.1,
+    "height_cm": 171,
+    "activity_level": "moderate",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 37.5,
+      "bench_press": 27.5,
+      "deadlift": 45.0,
+      "overhead_press": 17.5,
+      "barbell_row": 25.0
+    }
+  },
+  {
+    "profile_id": "P008",
+    "age": 45,
+    "sex": "male",
+    "weight_kg": 53.5,
+    "height_cm": 182,
+    "activity_level": "moderate",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 5,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 50.0,
+      "bench_press": 37.5,
+      "deadlift": 62.5,
+      "overhead_press": 22.5,
+      "barbell_row": 35.0
+    }
+  },
+  {
+    "profile_id": "P009",
+    "age": 19,
+    "sex": "female",
+    "weight_kg": 79.7,
+    "height_cm": 163,
+    "activity_level": "high",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 6,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 52.5,
+      "bench_press": 40.0,
+      "deadlift": 65.0,
+      "overhead_press": 25.0,
+      "barbell_row": 37.5
+    }
+  },
+  {
+    "profile_id": "P010",
+    "age": 38,
+    "sex": "male",
+    "weight_kg": 54.1,
+    "height_cm": 185,
+    "activity_level": "high",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 67.5,
+      "bench_press": 50.0,
+      "deadlift": 85.0,
+      "overhead_press": 30.0,
+      "barbell_row": 47.5
+    }
+  },
+  {
+    "profile_id": "P011",
+    "age": 34,
+    "sex": "female",
+    "weight_kg": 86.3,
+    "height_cm": 154,
+    "activity_level": "high",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 77.5,
+      "bench_press": 57.5,
+      "deadlift": 97.5,
+      "overhead_press": 35.0,
+      "barbell_row": 52.5
+    }
+  },
+  {
+    "profile_id": "P012",
+    "age": 49,
+    "sex": "male",
+    "weight_kg": 89.6,
+    "height_cm": 168,
+    "activity_level": "sedentary",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 3,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 55.0,
+      "bench_press": 40.0,
+      "deadlift": 67.5,
+      "overhead_press": 25.0,
+      "barbell_row": 37.5
+    }
+  },
+  {
+    "profile_id": "P013",
+    "age": 47,
+    "sex": "female",
+    "weight_kg": 48.7,
+    "height_cm": 178,
+    "activity_level": "sedentary",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 20.0,
+      "bench_press": 15.0,
+      "deadlift": 25.0,
+      "overhead_press": 10.0,
+      "barbell_row": 15.0
+    }
+  },
+  {
+    "profile_id": "P014",
+    "age": 33,
+    "sex": "male",
+    "weight_kg": 69.9,
+    "height_cm": 188,
+    "activity_level": "sedentary",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 5,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 65.0,
+      "bench_press": 47.5,
+      "deadlift": 80.0,
+      "overhead_press": 30.0,
+      "barbell_row": 45.0
+    }
+  },
+  {
+    "profile_id": "P015",
+    "age": 39,
+    "sex": "female",
+    "weight_kg": 79.5,
+    "height_cm": 157,
+    "activity_level": "light",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 4,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 52.5,
+      "bench_press": 40.0,
+      "deadlift": 65.0,
+      "overhead_press": 25.0,
+      "barbell_row": 37.5
+    }
+  },
+  {
+    "profile_id": "P016",
+    "age": 27,
+    "sex": "male",
+    "weight_kg": 90.1,
+    "height_cm": 188,
+    "activity_level": "light",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 115.0,
+      "bench_press": 82.5,
+      "deadlift": 140.0,
+      "overhead_press": 52.5,
+      "barbell_row": 77.5
+    }
+  },
+  {
+    "profile_id": "P017",
+    "age": 57,
+    "sex": "female",
+    "weight_kg": 75.7,
+    "height_cm": 170,
+    "activity_level": "light",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 3,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 70.0,
+      "bench_press": 50.0,
+      "deadlift": 85.0,
+      "overhead_press": 32.5,
+      "barbell_row": 47.5
+    }
+  },
+  {
+    "profile_id": "P018",
+    "age": 61,
+    "sex": "male",
+    "weight_kg": 64.3,
+    "height_cm": 190,
+    "activity_level": "moderate",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 40.0,
+      "bench_press": 27.5,
+      "deadlift": 47.5,
+      "overhead_press": 17.5,
+      "barbell_row": 27.5
+    }
+  },
+  {
+    "profile_id": "P019",
+    "age": 58,
+    "sex": "female",
+    "weight_kg": 91.2,
+    "height_cm": 171,
+    "activity_level": "moderate",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 40.0,
+      "bench_press": 30.0,
+      "deadlift": 50.0,
+      "overhead_press": 17.5,
+      "barbell_row": 27.5
+    }
+  },
+  {
+    "profile_id": "P020",
+    "age": 19,
+    "sex": "male",
+    "weight_kg": 113.1,
+    "height_cm": 193,
+    "activity_level": "moderate",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 3,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 105.0,
+      "bench_press": 77.5,
+      "deadlift": 130.0,
+      "overhead_press": 47.5,
+      "barbell_row": 72.5
+    }
+  },
+  {
+    "profile_id": "P021",
+    "age": 43,
+    "sex": "female",
+    "weight_kg": 63.9,
+    "height_cm": 173,
+    "activity_level": "high",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 6,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 42.5,
+      "bench_press": 32.5,
+      "deadlift": 52.5,
+      "overhead_press": 20.0,
+      "barbell_row": 30.0
+    }
+  },
+  {
+    "profile_id": "P022",
+    "age": 23,
+    "sex": "male",
+    "weight_kg": 92.4,
+    "height_cm": 180,
+    "activity_level": "high",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 5,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 117.5,
+      "bench_press": 85.0,
+      "deadlift": 142.5,
+      "overhead_press": 52.5,
+      "barbell_row": 80.0
+    }
+  },
+  {
+    "profile_id": "P023",
+    "age": 62,
+    "sex": "female",
+    "weight_kg": 48.6,
+    "height_cm": 174,
+    "activity_level": "high",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 5,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 45.0,
+      "bench_press": 32.5,
+      "deadlift": 55.0,
+      "overhead_press": 20.0,
+      "barbell_row": 30.0
+    }
+  },
+  {
+    "profile_id": "P024",
+    "age": 44,
+    "sex": "male",
+    "weight_kg": 58.8,
+    "height_cm": 184,
+    "activity_level": "sedentary",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 35.0,
+      "bench_press": 25.0,
+      "deadlift": 42.5,
+      "overhead_press": 15.0,
+      "barbell_row": 25.0
+    }
+  },
+  {
+    "profile_id": "P025",
+    "age": 45,
+    "sex": "female",
+    "weight_kg": 74.6,
+    "height_cm": 169,
+    "activity_level": "sedentary",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 6,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 32.5,
+      "bench_press": 22.5,
+      "deadlift": 40.0,
+      "overhead_press": 15.0,
+      "barbell_row": 22.5
+    }
+  },
+  {
+    "profile_id": "P026",
+    "age": 40,
+    "sex": "male",
+    "weight_kg": 98.4,
+    "height_cm": 187,
+    "activity_level": "sedentary",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 4,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 92.5,
+      "bench_press": 67.5,
+      "deadlift": 112.5,
+      "overhead_press": 42.5,
+      "barbell_row": 62.5
+    }
+  },
+  {
+    "profile_id": "P027",
+    "age": 37,
+    "sex": "female",
+    "weight_kg": 48.1,
+    "height_cm": 164,
+    "activity_level": "light",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 4,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 32.5,
+      "bench_press": 22.5,
+      "deadlift": 40.0,
+      "overhead_press": 15.0,
+      "barbell_row": 22.5
+    }
+  },
+  {
+    "profile_id": "P028",
+    "age": 35,
+    "sex": "male",
+    "weight_kg": 65.5,
+    "height_cm": 187,
+    "activity_level": "light",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 6,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 82.5,
+      "bench_press": 60.0,
+      "deadlift": 102.5,
+      "overhead_press": 37.5,
+      "barbell_row": 57.5
+    }
+  },
+  {
+    "profile_id": "P029",
+    "age": 27,
+    "sex": "female",
+    "weight_kg": 74.2,
+    "height_cm": 176,
+    "activity_level": "light",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 6,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 67.5,
+      "bench_press": 50.0,
+      "deadlift": 82.5,
+      "overhead_press": 30.0,
+      "barbell_row": 45.0
+    }
+  },
+  {
+    "profile_id": "P030",
+    "age": 22,
+    "sex": "male",
+    "weight_kg": 65.4,
+    "height_cm": 170,
+    "activity_level": "moderate",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 3,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 40.0,
+      "bench_press": 30.0,
+      "deadlift": 47.5,
+      "overhead_press": 17.5,
+      "barbell_row": 27.5
+    }
+  },
+  {
+    "profile_id": "P031",
+    "age": 24,
+    "sex": "female",
+    "weight_kg": 91.0,
+    "height_cm": 170,
+    "activity_level": "moderate",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 5,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 40.0,
+      "bench_press": 30.0,
+      "deadlift": 47.5,
+      "overhead_press": 17.5,
+      "barbell_row": 27.5
+    }
+  },
+  {
+    "profile_id": "P032",
+    "age": 52,
+    "sex": "male",
+    "weight_kg": 96.0,
+    "height_cm": 185,
+    "activity_level": "moderate",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 6,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 90.0,
+      "bench_press": 65.0,
+      "deadlift": 110.0,
+      "overhead_press": 40.0,
+      "barbell_row": 60.0
+    }
+  },
+  {
+    "profile_id": "P033",
+    "age": 27,
+    "sex": "female",
+    "weight_kg": 57.0,
+    "height_cm": 156,
+    "activity_level": "high",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 4,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 37.5,
+      "bench_press": 27.5,
+      "deadlift": 47.5,
+      "overhead_press": 17.5,
+      "barbell_row": 25.0
+    }
+  },
+  {
+    "profile_id": "P034",
+    "age": 60,
+    "sex": "male",
+    "weight_kg": 65.2,
+    "height_cm": 185,
+    "activity_level": "high",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 6,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 82.5,
+      "bench_press": 60.0,
+      "deadlift": 100.0,
+      "overhead_press": 37.5,
+      "barbell_row": 55.0
+    }
+  },
+  {
+    "profile_id": "P035",
+    "age": 27,
+    "sex": "female",
+    "weight_kg": 56.0,
+    "height_cm": 155,
+    "activity_level": "high",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 3,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 50.0,
+      "bench_press": 37.5,
+      "deadlift": 62.5,
+      "overhead_press": 22.5,
+      "barbell_row": 35.0
+    }
+  },
+  {
+    "profile_id": "P036",
+    "age": 29,
+    "sex": "male",
+    "weight_kg": 69.1,
+    "height_cm": 192,
+    "activity_level": "sedentary",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 3,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 42.5,
+      "bench_press": 30.0,
+      "deadlift": 52.5,
+      "overhead_press": 20.0,
+      "barbell_row": 27.5
+    }
+  },
+  {
+    "profile_id": "P037",
+    "age": 33,
+    "sex": "female",
+    "weight_kg": 79.5,
+    "height_cm": 157,
+    "activity_level": "sedentary",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 35.0,
+      "bench_press": 25.0,
+      "deadlift": 42.5,
+      "overhead_press": 15.0,
+      "barbell_row": 22.5
+    }
+  },
+  {
+    "profile_id": "P038",
+    "age": 33,
+    "sex": "male",
+    "weight_kg": 94.8,
+    "height_cm": 175,
+    "activity_level": "sedentary",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 5,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 87.5,
+      "bench_press": 65.0,
+      "deadlift": 110.0,
+      "overhead_press": 40.0,
+      "barbell_row": 60.0
+    }
+  },
+  {
+    "profile_id": "P039",
+    "age": 59,
+    "sex": "female",
+    "weight_kg": 73.9,
+    "height_cm": 164,
+    "activity_level": "light",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 3,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 50.0,
+      "bench_press": 35.0,
+      "deadlift": 60.0,
+      "overhead_press": 22.5,
+      "barbell_row": 35.0
+    }
+  },
+  {
+    "profile_id": "P040",
+    "age": 50,
+    "sex": "male",
+    "weight_kg": 94.4,
+    "height_cm": 192,
+    "activity_level": "light",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 6,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 120.0,
+      "bench_press": 87.5,
+      "deadlift": 147.5,
+      "overhead_press": 55.0,
+      "barbell_row": 82.5
+    }
+  },
+  {
+    "profile_id": "P041",
+    "age": 56,
+    "sex": "female",
+    "weight_kg": 74.5,
+    "height_cm": 170,
+    "activity_level": "light",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 5,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 67.5,
+      "bench_press": 50.0,
+      "deadlift": 82.5,
+      "overhead_press": 30.0,
+      "barbell_row": 47.5
+    }
+  },
+  {
+    "profile_id": "P042",
+    "age": 35,
+    "sex": "male",
+    "weight_kg": 98.0,
+    "height_cm": 174,
+    "activity_level": "moderate",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 60.0,
+      "bench_press": 42.5,
+      "deadlift": 72.5,
+      "overhead_press": 27.5,
+      "barbell_row": 40.0
+    }
+  },
+  {
+    "profile_id": "P043",
+    "age": 32,
+    "sex": "female",
+    "weight_kg": 58.1,
+    "height_cm": 161,
+    "activity_level": "moderate",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 6,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 25.0,
+      "bench_press": 17.5,
+      "deadlift": 30.0,
+      "overhead_press": 12.5,
+      "barbell_row": 17.5
+    }
+  },
+  {
+    "profile_id": "P044",
+    "age": 20,
+    "sex": "male",
+    "weight_kg": 58.5,
+    "height_cm": 193,
+    "activity_level": "moderate",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 5,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "dumbbell",
+      "machine",
+      "cable",
+      "kettlebell",
+      "resistance_band",
+      "bodyweight",
+      "pull_up_bar",
+      "bench"
+    ],
+    "equipment_setting": "full_gym",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 55.0,
+      "bench_press": 40.0,
+      "deadlift": 67.5,
+      "overhead_press": 25.0,
+      "barbell_row": 37.5
+    }
+  },
+  {
+    "profile_id": "P045",
+    "age": 24,
+    "sex": "female",
+    "weight_kg": 80.1,
+    "height_cm": 161,
+    "activity_level": "high",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 3,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 55.0,
+      "bench_press": 40.0,
+      "deadlift": 65.0,
+      "overhead_press": 25.0,
+      "barbell_row": 37.5
+    }
+  },
+  {
+    "profile_id": "P046",
+    "age": 33,
+    "sex": "male",
+    "weight_kg": 62.3,
+    "height_cm": 173,
+    "activity_level": "high",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 80.0,
+      "bench_press": 57.5,
+      "deadlift": 97.5,
+      "overhead_press": 35.0,
+      "barbell_row": 52.5
+    }
+  },
+  {
+    "profile_id": "P047",
+    "age": 45,
+    "sex": "female",
+    "weight_kg": 77.4,
+    "height_cm": 169,
+    "activity_level": "high",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 6,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 70.0,
+      "bench_press": 52.5,
+      "deadlift": 87.5,
+      "overhead_press": 32.5,
+      "barbell_row": 47.5
+    }
+  },
+  {
+    "profile_id": "P048",
+    "age": 18,
+    "sex": "male",
+    "weight_kg": 53.1,
+    "height_cm": 168,
+    "activity_level": "sedentary",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 4,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 32.5,
+      "bench_press": 22.5,
+      "deadlift": 40.0,
+      "overhead_press": 15.0,
+      "barbell_row": 22.5
+    }
+  },
+  {
+    "profile_id": "P049",
+    "age": 35,
+    "sex": "female",
+    "weight_kg": 64.8,
+    "height_cm": 159,
+    "activity_level": "sedentary",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 6,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "dumbbell",
+      "resistance_band",
+      "bodyweight",
+      "bench"
+    ],
+    "equipment_setting": "home_dumbbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 27.5,
+      "bench_press": 20.0,
+      "deadlift": 35.0,
+      "overhead_press": 12.5,
+      "barbell_row": 20.0
+    }
+  },
+  {
+    "profile_id": "P050",
+    "age": 40,
+    "sex": "male",
+    "weight_kg": 99.7,
+    "height_cm": 174,
+    "activity_level": "sedentary",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 3,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 92.5,
+      "bench_press": 67.5,
+      "deadlift": 115.0,
+      "overhead_press": 42.5,
+      "barbell_row": 62.5
+    }
+  },
+  {
+    "profile_id": "P051",
+    "age": 52,
+    "sex": "female",
+    "weight_kg": 80.2,
+    "height_cm": 169,
+    "activity_level": "light",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 5,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": null,
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 55.0,
+      "bench_press": 40.0,
+      "deadlift": 67.5,
+      "overhead_press": 25.0,
+      "barbell_row": 37.5
+    }
+  },
+  {
+    "profile_id": "P052",
+    "age": 38,
+    "sex": "male",
+    "weight_kg": 81.6,
+    "height_cm": 181,
+    "activity_level": "light",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 5,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "knee_patellofemoral_pain",
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 102.5,
+      "bench_press": 75.0,
+      "deadlift": 127.5,
+      "overhead_press": 47.5,
+      "barbell_row": 70.0
+    }
+  },
+  {
+    "profile_id": "P053",
+    "age": 44,
+    "sex": "female",
+    "weight_kg": 70.3,
+    "height_cm": 152,
+    "activity_level": "light",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "shoulder_impingement",
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 65.0,
+      "bench_press": 47.5,
+      "deadlift": 77.5,
+      "overhead_press": 30.0,
+      "barbell_row": 42.5
+    }
+  },
+  {
+    "profile_id": "P054",
+    "age": 30,
+    "sex": "male",
+    "weight_kg": 106.2,
+    "height_cm": 172,
+    "activity_level": "moderate",
+    "goal": "fat_loss",
+    "experience": "beginner",
+    "training_days_per_week": 5,
+    "today_focus": "upper",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "bodyweight",
+      "resistance_band"
+    ],
+    "equipment_setting": "bodyweight_only",
+    "injury": "lower_back_disc_irritation",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 65.0,
+      "bench_press": 47.5,
+      "deadlift": 80.0,
+      "overhead_press": 30.0,
+      "barbell_row": 45.0
+    }
+  },
+  {
+    "profile_id": "P055",
+    "age": 55,
+    "sex": "female",
+    "weight_kg": 58.5,
+    "height_cm": 162,
+    "activity_level": "moderate",
+    "goal": "muscle_gain",
+    "experience": "beginner",
+    "training_days_per_week": 6,
+    "today_focus": "lower",
+    "sessions_per_week_for_this_focus": 1,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": "elbow_tendinopathy",
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 25.0,
+      "bench_press": 17.5,
+      "deadlift": 32.5,
+      "overhead_press": 12.5,
+      "barbell_row": 17.5
+    }
+  },
+  {
+    "profile_id": "P056",
+    "age": 49,
+    "sex": "male",
+    "weight_kg": 90.3,
+    "height_cm": 179,
+    "activity_level": "moderate",
+    "goal": "maintain",
+    "experience": "intermediate",
+    "training_days_per_week": 6,
+    "today_focus": "full_body",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": null,
+    "recent_working_loads_kg": {
+      "squat": 85.0,
+      "bench_press": 62.5,
+      "deadlift": 102.5,
+      "overhead_press": 37.5,
+      "barbell_row": 57.5
+    }
+  },
+  {
+    "profile_id": "P057",
+    "age": 18,
+    "sex": "female",
+    "weight_kg": 78.0,
+    "height_cm": 170,
+    "activity_level": "high",
+    "goal": "fat_loss",
+    "experience": "intermediate",
+    "training_days_per_week": 4,
+    "today_focus": "push",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": "vegetarian",
+    "recent_working_loads_kg": {
+      "squat": 52.5,
+      "bench_press": 37.5,
+      "deadlift": 65.0,
+      "overhead_press": 25.0,
+      "barbell_row": 35.0
+    }
+  },
+  {
+    "profile_id": "P058",
+    "age": 52,
+    "sex": "male",
+    "weight_kg": 72.0,
+    "height_cm": 173,
+    "activity_level": "high",
+    "goal": "muscle_gain",
+    "experience": "advanced",
+    "training_days_per_week": 6,
+    "today_focus": "pull",
+    "sessions_per_week_for_this_focus": 2,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": "lactose_intolerant",
+    "recent_working_loads_kg": {
+      "squat": 90.0,
+      "bench_press": 65.0,
+      "deadlift": 112.5,
+      "overhead_press": 42.5,
+      "barbell_row": 62.5
+    }
+  },
+  {
+    "profile_id": "P059",
+    "age": 22,
+    "sex": "female",
+    "weight_kg": 67.7,
+    "height_cm": 159,
+    "activity_level": "high",
+    "goal": "maintain",
+    "experience": "advanced",
+    "training_days_per_week": 4,
+    "today_focus": "legs",
+    "sessions_per_week_for_this_focus": 3,
+    "available_equipment": [
+      "barbell",
+      "bodyweight",
+      "bench",
+      "pull_up_bar"
+    ],
+    "equipment_setting": "garage_barbell",
+    "injury": null,
+    "dietary_restriction": "no_pork",
+    "recent_working_loads_kg": {
+      "squat": 62.5,
+      "bench_press": 45.0,
+      "deadlift": 75.0,
+      "overhead_press": 27.5,
+      "barbell_row": 42.5
+    }
+  }
+]

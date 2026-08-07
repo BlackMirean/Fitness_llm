@@ -1,0 +1,101 @@
+[write] eval/split.json
+split parents: Counter({'train': 2112, 'test': 909, 'dev': 227})
+{'train': 3481, 'dev': 375, 'test': 1525}
+== generating TEST queries (2 per doc) ==
+  generated for 50 docs
+  generated for 100 docs
+  generated for 150 docs
+  generated for 200 docs
+  generated for 250 docs
+  generated for 300 docs
+  generated for 350 docs
+  generated for 400 docs
+  generated for 450 docs
+  900 raw test queries in 182s
+== generating DEV queries (1 per doc) ==
+  generated for 50 docs
+  generated for 100 docs
+  generated for 150 docs
+== generating TRAIN queries (1 per doc) ==
+  generated for 50 docs
+  generated for 100 docs
+  generated for 150 docs
+  generated for 200 docs
+  generated for 250 docs
+  generated for 300 docs
+  generated for 350 docs
+  generated for 400 docs
+  generated for 450 docs
+  generated for 500 docs
+  generated for 550 docs
+  generated for 600 docs
+  generated for 650 docs
+  generated for 700 docs
+  generated for 750 docs
+  generated for 800 docs
+  generated for 850 docs
+  generated for 900 docs
+  generated for 950 docs
+  generated for 1000 docs
+  generated for 1050 docs
+  generated for 1100 docs
+  generated for 1150 docs
+  generated for 1200 docs
+  train=1200 dev=150  total 617s
+[write] eval/synth_raw.jsonl  (2250 rows)
+== LLM audit of every test query ==
+  audited 50
+  audited 100
+  audited 150
+  audited 200
+  audited 250
+  audited 300
+  audited 350
+  audited 400
+  audited 450
+  audited 500
+  audited 550
+  audited 600
+  audited 650
+  audited 700
+  audited 750
+  audited 800
+  audited 850
+  audited 900
+[write] eval/synth_test_audited.jsonl  (900 rows)
+[write] eval/synthetic_test.jsonl  (421 rows)
+[write] eval/train_queries.jsonl  (1200 rows)
+[write] eval/dev_queries.jsonl  (150 rows)
+[write] eval/synth_gen_stats.json
+{
+  "n_test_docs_sampled": 450,
+  "n_raw_test_queries": 900,
+  "n_after_llm_audit": 786,
+  "n_after_one_per_chunk_dedup_and_cap": 421,
+  "llm_audit_rejection_rate": 0.1267,
+  "rejection_reason_counts_non_exclusive": {
+    "not_answered_by_gold": 59,
+    "multiple_valid_golds": 19,
+    "unnatural_phrasing": 56,
+    "copied_verbatim": 9
+  },
+  "category_distribution_final": {
+    "training_programming": 54,
+    "exercise_technique": 71,
+    "nutrition": 61,
+    "recovery": 18,
+    "injury_contraindication": 36,
+    "special_population": 34,
+    "body_composition": 33,
+    "nutrition_facts": 114
+  },
+  "source_distribution_final": {
+    "europepmc": 263,
+    "usda_fdc_sr_legacy": 114,
+    "wger": 44
+  },
+  "n_train_queries": 1200,
+  "n_dev_queries": 150,
+  "generation_model": "qwen2.5-14b-instruct-q4km:latest",
+  "wall_seconds": 920.6
+}

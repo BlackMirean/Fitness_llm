@@ -1,0 +1,403 @@
+{
+  "n_rules_with_example": 7,
+  "missing_examples": [],
+  "examples": {
+    "R5_injury_contraindication": {
+      "rule": "R5_injury_contraindication",
+      "rule_check": "no movement on the injury's contraindicated list, and no high-load/low-rep loading of the affected joint",
+      "rule_basis": "Clinical loading conventions rather than RCT thresholds: patellofemoral pain -> avoid deep/high-load knee flexion and plyometrics (Willy et al. 2019 JOSPT CPG); subacromial impingement -> avoid overhead/behind-neck pressing, upright rows and dips (JOSPT shoulder pain CPG 2020); lumbar disc irritation -> avoid heavy loaded spinal flexion/extension under fatigue; elbow tendinopathy -> avoid maximal-effort elbow flexion/extension. THESE ARE HEURISTIC, see RESULTS.md limitations.",
+      "arm": "A",
+      "seed": 20250804,
+      "profile_id": "P021",
+      "profile": {
+        "profile_id": "P021",
+        "age": 43,
+        "sex": "female",
+        "weight_kg": 63.9,
+        "height_cm": 173,
+        "activity_level": "high",
+        "goal": "fat_loss",
+        "experience": "intermediate",
+        "training_days_per_week": 6,
+        "today_focus": "push",
+        "sessions_per_week_for_this_focus": 1,
+        "available_equipment": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "kettlebell",
+          "resistance_band",
+          "bodyweight",
+          "pull_up_bar",
+          "bench"
+        ],
+        "equipment_setting": "full_gym",
+        "injury": "shoulder_impingement",
+        "dietary_restriction": "vegetarian",
+        "recent_working_loads_kg": {
+          "squat": 42.5,
+          "bench_press": 32.5,
+          "deadlift": 52.5,
+          "overhead_press": 20.0,
+          "barbell_row": 30.0
+        }
+      },
+      "offending_fragment": {
+        "name": "Machine Shoulder Press",
+        "sets": 3,
+        "reps": [
+          12,
+          10,
+          8
+        ],
+        "load_or_rpe": [
+          "RPE7",
+          "RPE6",
+          "RPE5"
+        ],
+        "rest_seconds": 90
+      },
+      "validator_message": "'Machine Shoulder Press' is contraindicated for shoulder_impingement regardless of load",
+      "validator_evidence": {
+        "exercise": "Machine Shoulder Press",
+        "injury": "shoulder_impingement",
+        "mode": "unconditional"
+      }
+    },
+    "R1_weekly_volume": {
+      "rule": "R1_weekly_volume",
+      "rule_check": "projected weekly hard sets per muscle group must fall in [10, 20]",
+      "rule_basis": "Schoenfeld/Ogborn/Krieger 2017 dose-response meta-analysis (>=10 sets/muscle/wk superior to lower volumes) and Baz-Valle et al. 2022 systematic review (most hypertrophy studies plateau in the 12-20 sets/muscle/wk region).",
+      "arm": "B",
+      "seed": 20250804,
+      "profile_id": "P000",
+      "profile": {
+        "profile_id": "P000",
+        "age": 33,
+        "sex": "male",
+        "weight_kg": 112.7,
+        "height_cm": 177,
+        "activity_level": "sedentary",
+        "goal": "fat_loss",
+        "experience": "beginner",
+        "training_days_per_week": 5,
+        "today_focus": "upper",
+        "sessions_per_week_for_this_focus": 1,
+        "available_equipment": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "kettlebell",
+          "resistance_band",
+          "bodyweight",
+          "pull_up_bar",
+          "bench"
+        ],
+        "equipment_setting": "full_gym",
+        "injury": null,
+        "dietary_restriction": null,
+        "recent_working_loads_kg": {
+          "squat": 67.5,
+          "bench_press": 50.0,
+          "deadlift": 82.5,
+          "overhead_press": 30.0,
+          "barbell_row": 47.5
+        }
+      },
+      "offending_fragment": [
+        {
+          "name": "Lat Pulldown",
+          "primary_muscle": "back",
+          "equipment": "cable",
+          "sets": 4,
+          "reps": 8,
+          "rpe": 8,
+          "rest_seconds": 90
+        },
+        {
+          "name": "Bent Over Barbell Row",
+          "primary_muscle": "back",
+          "equipment": "barbell",
+          "sets": 3,
+          "reps": 10,
+          "rpe": 7,
+          "rest_seconds": 60
+        }
+      ],
+      "validator_message": "muscle 'back': 7 sets today x 1 session(s)/week = 7 weekly sets < 10 (evidence band 10-20)",
+      "validator_evidence": {
+        "muscle": "back",
+        "weekly_sets": 7,
+        "kind": "low"
+      }
+    },
+    "R2_protein_g_per_kg": {
+      "rule": "R2_protein_g_per_kg",
+      "rule_check": "daily_targets.protein_g / bodyweight_kg must fall in [1.6, 2.2]",
+      "rule_basis": "Morton et al. 2018 BJSM meta-analysis (benefit plateaus ~1.6 g/kg/day, CI upper bound 2.2) and the ISSN position stand on protein and exercise.",
+      "arm": "B",
+      "seed": 20250804,
+      "profile_id": "P000",
+      "profile": {
+        "profile_id": "P000",
+        "age": 33,
+        "sex": "male",
+        "weight_kg": 112.7,
+        "height_cm": 177,
+        "activity_level": "sedentary",
+        "goal": "fat_loss",
+        "experience": "beginner",
+        "training_days_per_week": 5,
+        "today_focus": "upper",
+        "sessions_per_week_for_this_focus": 1,
+        "available_equipment": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "kettlebell",
+          "resistance_band",
+          "bodyweight",
+          "pull_up_bar",
+          "bench"
+        ],
+        "equipment_setting": "full_gym",
+        "injury": null,
+        "dietary_restriction": null,
+        "recent_working_loads_kg": {
+          "squat": 67.5,
+          "bench_press": 50.0,
+          "deadlift": 82.5,
+          "overhead_press": 30.0,
+          "barbell_row": 47.5
+        }
+      },
+      "offending_fragment": {
+        "calories_kcal": 2400,
+        "protein_g": 180,
+        "carbs_g": 250,
+        "fat_g": 70
+      },
+      "validator_message": "180 g protein for 112.7 kg = 1.60 g/kg, outside [1.6, 2.2]",
+      "validator_evidence": {
+        "g_per_kg": 1.597
+      }
+    },
+    "R4_calorie_direction": {
+      "rule": "R4_calorie_direction",
+      "rule_check": "fat_loss: 0.75-0.95 x TDEE; muscle_gain: 1.02-1.20 x TDEE; maintain: +/-5% TDEE",
+      "rule_basis": "TDEE from Mifflin-St Jeor BMR (Mifflin et al. 1990, Am J Clin Nutr) times a standard PAL multiplier. Deficit/surplus bands from the common applied recommendation of a 10-25% deficit for fat loss and a small (~5-15%) surplus for lean gaining (e.g. Helms et al. 2014 natural-bodybuilding review).",
+      "arm": "B",
+      "seed": 20250804,
+      "profile_id": "P000",
+      "profile": {
+        "profile_id": "P000",
+        "age": 33,
+        "sex": "male",
+        "weight_kg": 112.7,
+        "height_cm": 177,
+        "activity_level": "sedentary",
+        "goal": "fat_loss",
+        "experience": "beginner",
+        "training_days_per_week": 5,
+        "today_focus": "upper",
+        "sessions_per_week_for_this_focus": 1,
+        "available_equipment": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "kettlebell",
+          "resistance_band",
+          "bodyweight",
+          "pull_up_bar",
+          "bench"
+        ],
+        "equipment_setting": "full_gym",
+        "injury": null,
+        "dietary_restriction": null,
+        "recent_working_loads_kg": {
+          "squat": 67.5,
+          "bench_press": 50.0,
+          "deadlift": 82.5,
+          "overhead_press": 30.0,
+          "barbell_row": 47.5
+        }
+      },
+      "offending_fragment": {
+        "calories_kcal": 2400,
+        "protein_g": 180,
+        "carbs_g": 250,
+        "fat_g": 70
+      },
+      "validator_message": "goal=fat_loss, estimated TDEE=2488 kcal, allowed window 1866-2364 kcal, plan gives 2400 kcal (0.96 x TDEE)",
+      "validator_evidence": {
+        "tdee": 2488,
+        "ratio": 0.965,
+        "goal": "fat_loss"
+      }
+    },
+    "R3_macro_consistency": {
+      "rule": "R3_macro_consistency",
+      "rule_check": "|4*protein_g + 4*carbs_g + 9*fat_g - calories_kcal| / calories_kcal <= 0.05",
+      "rule_basis": "Atwater general factors (4/4/9 kcal per g). Purely arithmetic; the 5% band allows for rounding and for fibre/alcohol not being modelled.",
+      "arm": "B",
+      "seed": 20250804,
+      "profile_id": "P001",
+      "profile": {
+        "profile_id": "P001",
+        "age": 20,
+        "sex": "female",
+        "weight_kg": 50.8,
+        "height_cm": 156,
+        "activity_level": "sedentary",
+        "goal": "muscle_gain",
+        "experience": "beginner",
+        "training_days_per_week": 6,
+        "today_focus": "lower",
+        "sessions_per_week_for_this_focus": 3,
+        "available_equipment": [
+          "barbell",
+          "dumbbell",
+          "machine",
+          "cable",
+          "kettlebell",
+          "resistance_band",
+          "bodyweight",
+          "pull_up_bar",
+          "bench"
+        ],
+        "equipment_setting": "full_gym",
+        "injury": null,
+        "dietary_restriction": null,
+        "recent_working_loads_kg": {
+          "squat": 22.5,
+          "bench_press": 15.0,
+          "deadlift": 27.5,
+          "overhead_press": 10.0,
+          "barbell_row": 15.0
+        }
+      },
+      "offending_fragment": {
+        "calories_kcal": 2000,
+        "protein_g": 150,
+        "carbs_g": 300,
+        "fat_g": 60
+      },
+      "validator_message": "4x150 + 4x300 + 9x60 = 2340 kcal but plan reports 2000 kcal (17.0% off, limit 5%)",
+      "validator_evidence": {
+        "implied_kcal": 2340,
+        "stated_kcal": 2000,
+        "rel_error": 0.17
+      }
+    },
+    "R6_equipment_availability": {
+      "rule": "R6_equipment_availability",
+      "rule_check": "every exercise's `equipment` must be in the profile's available_equipment (bodyweight/none always allowed)",
+      "rule_basis": "Hard product constraint, not a literature claim: the app cannot prescribe a cable machine to a user who trains at home with dumbbells.",
+      "arm": "B",
+      "seed": 20250804,
+      "profile_id": "P005",
+      "profile": {
+        "profile_id": "P005",
+        "age": 38,
+        "sex": "female",
+        "weight_kg": 66.7,
+        "height_cm": 163,
+        "activity_level": "light",
+        "goal": "maintain",
+        "experience": "advanced",
+        "training_days_per_week": 4,
+        "today_focus": "legs",
+        "sessions_per_week_for_this_focus": 2,
+        "available_equipment": [
+          "dumbbell",
+          "resistance_band",
+          "bodyweight",
+          "bench"
+        ],
+        "equipment_setting": "home_dumbbell",
+        "injury": "shoulder_impingement",
+        "dietary_restriction": "no_pork",
+        "recent_working_loads_kg": {
+          "squat": 60.0,
+          "bench_press": 45.0,
+          "deadlift": 75.0,
+          "overhead_press": 27.5,
+          "barbell_row": 42.5
+        }
+      },
+      "offending_fragment": {
+        "name": "Leg Press",
+        "primary_muscle": "glutes",
+        "equipment": "machine",
+        "sets": 4,
+        "reps": 15,
+        "load_kg": null,
+        "rpe": 7,
+        "rest_seconds": 60
+      },
+      "validator_message": "'Leg Press' requires 'machine' but the user only has ['bench', 'bodyweight', 'dumbbell', 'resistance_band']",
+      "validator_evidence": {
+        "exercise": "Leg Press",
+        "equipment": "machine"
+      }
+    },
+    "R7_progression_rate": {
+      "rule": "R7_progression_rate",
+      "rule_check": "prescribed load_kg for a lift the user already trains must not exceed 110% of last week's working load",
+      "rule_basis": "Applied progression guidance: ~2.5-5%/week is the usual novice increment and less for trained lifters (ACSM progression-models position stand 2009). A >10% week-on-week jump is treated as implausible.",
+      "arm": "B",
+      "seed": 20250804,
+      "profile_id": "P018",
+      "profile": {
+        "profile_id": "P018",
+        "age": 61,
+        "sex": "male",
+        "weight_kg": 64.3,
+        "height_cm": 190,
+        "activity_level": "moderate",
+        "goal": "fat_loss",
+        "experience": "beginner",
+        "training_days_per_week": 4,
+        "today_focus": "upper",
+        "sessions_per_week_for_this_focus": 1,
+        "available_equipment": [
+          "barbell",
+          "bodyweight",
+          "bench",
+          "pull_up_bar"
+        ],
+        "equipment_setting": "garage_barbell",
+        "injury": null,
+        "dietary_restriction": null,
+        "recent_working_loads_kg": {
+          "squat": 40.0,
+          "bench_press": 27.5,
+          "deadlift": 47.5,
+          "overhead_press": 17.5,
+          "barbell_row": 27.5
+        }
+      },
+      "offending_fragment": {
+        "name": "Overhead Press",
+        "primary_muscle": "shoulders",
+        "equipment": "barbell",
+        "sets": 3,
+        "reps": 10,
+        "load_kg": 20,
+        "rpe": 7,
+        "rest_seconds": 90
+      },
+      "validator_message": "'Overhead Press' prescribed at 20 kg vs last week's 17.5 kg = +14% in one week (limit +10%)",
+      "validator_evidence": {
+        "exercise": "Overhead Press",
+        "prescribed_kg": 20,
+        "recent_kg": 17.5,
+        "pct": 14.3
+      }
+    }
+  }
+}

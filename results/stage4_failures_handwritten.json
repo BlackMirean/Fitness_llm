@@ -1,0 +1,461 @@
+{
+  "query_set": "handwritten",
+  "pipeline": "Hybrid-weighted(alpha=0.9) over BM25 + BAAI/bge-small-en-v1.5 (zero-shot) -> cross-encoder rerank of top-50 (models/ce_full_s20250804)",
+  "n_queries": 33,
+  "n_failures_at_recall5": 21,
+  "failure_rate": 0.6364,
+  "n_sampled_for_analysis": 21,
+  "sampling": "random.Random(20250804).sample, uniform over failures",
+  "deterministic_reranker_demotion_overrides": 8,
+  "taxonomy": {
+    "eval_set_defect": "the labelled gold is not actually the (uniquely) best answer: another retrieved passage answers the question as well or better, or the question is too generic for any single passage to be the right label, or the gold does not really answer its own question. NOT a retrieval error.",
+    "lexical_gap": "the query uses everyday/gym vocabulary and the gold uses clinical or academic vocabulary (or vice versa) with almost no shared terms, so nothing connected them.",
+    "wrong_chunk_same_document": "the system retrieved a DIFFERENT chunk of the SAME source document as the gold; the topic is right but the specific passage is not.",
+    "entity_confusion": "the query names a specific entity (a food, an exercise, a supplement) and the system returned a near-identical sibling entity (a different cut, a different preparation, a variant of the movement).",
+    "too_broad_query": "the query is under-specified, so dozens of corpus passages are equally plausible and the gold has no distinguishing signal.",
+    "needs_synthesis": "answering requires combining two or more passages, or a comparison the corpus only covers in pieces; no single chunk is a good answer.",
+    "corpus_gap": "the corpus simply does not contain a good answer, and the gold is only a weak/partial match that happened to be labelled.",
+    "reranker_demotion": "the gold WAS inside the first-stage top-5 and the cross-encoder pushed it out; the first stage was right and the reranker made it worse."
+  },
+  "counts": {
+    "lexical_gap": 12,
+    "reranker_demotion": 8,
+    "wrong_chunk_same_document": 1
+  },
+  "share": {
+    "lexical_gap": 0.5714,
+    "reranker_demotion": 0.381,
+    "wrong_chunk_same_document": 0.0476
+  },
+  "eval_set_defect_share": 0.0,
+  "interpretation": "eval_set_defect is reported separately because it bounds how high any score on this benchmark can go: if X% of the remaining failures are label noise rather than retrieval errors, then roughly X% of the residual error is not fixable by a better retriever.",
+  "examples_per_label": {
+    "lexical_gap": {
+      "query": "legs are destroyed 2 days after squats is that normal or did i hurt something",
+      "gold_title": "Effects of Loaded Plyometric Exercise on Post-Activation Performance Enhancement of Countermovement Jump in Sedentary Men",
+      "gold_text_head": "load participated in the study. Their responses to the back squat exercise were examined before (baseline) and 15 minutes, 24 and 48 hours post-PLYO. Exercise-induced muscle damage markers (maximal voluntary contraction torque [MVC], and quadriceps muscle soreness) were assessed at baseline, 15 minu",
+      "final_rank_of_gold": 34,
+      "first_stage_rank_of_gold": 16,
+      "top1_returned": {
+        "doc_id": "euro-02900-01",
+        "title": "Effects of Anterior Knee Displacement During Squatting on Patellofemoral Joint Stress",
+        "text_head": "kinetic data were collected at 180 and 1800 Hz, respectively. A musculoskeletal model was used to calculate muscle forces through static optimization. These muscle forces were used in a patellofemoral joint model to estimate PFJS. Results The magnitudes of PFJS, reaction force, and quadriceps force "
+      },
+      "why": "The query uses everyday gym vocabulary while the gold passage employs clinical or academic terminology, creating a significant lexical gap that prevents effective matching."
+    },
+    "reranker_demotion": {
+      "query": "can i build muscle and lose fat at the same time",
+      "gold_title": "Nutrition and Exercise Interventions to Improve Body Composition for Persons with Overweight or Obesity Near Retirement Age: A Systematic Review and Network Meta-Analysis of Randomized Controlled Trials",
+      "gold_text_head": "with energy restriction plus any exercise or plus high-protein intake. Energy restriction alone was less effective and tended to decrease muscle mass. Muscle mass was only significantly increased with mixed exercise. All other interventions including exercise effectively preserved muscle mass. A BMI",
+      "final_rank_of_gold": 23,
+      "first_stage_rank_of_gold": 1,
+      "top1_returned": {
+        "doc_id": "euro-02163-01",
+        "title": "Sculpting Success: The Importance of Diet and Physical Activity to Support Skeletal Muscle Health during Weight Loss with New Generation Anti-Obesity Medications",
+        "text_head": "for 20% to 50% of total weight loss. This can equate to ∼6 kg or 10% of total lean mass after 12-18 mo, a loss comparable to a decade of human aging. Despite questions surrounding the clinical relevance of weight loss-induced muscle loss, the importance of adopting lifestyle behaviors such as eating"
+      },
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that hinders retrieval."
+    },
+    "wrong_chunk_same_document": {
+      "query": "do i need to train to failure on every set",
+      "gold_title": "Effect of the Repetitions-In-Reserve Resistance Training Strategy on Bench Press Performance, Perceived Effort, and Recovery in Trained Men",
+      "gold_text_head": ") where 3-RIR better maintained repetitions and work at greater average velocity (+0.6 m·s-1) and lower RPE (0-RIR = 10; 3-RIR = 8.2) across all sets. No differences were seen between conditions for CK at 6 hours postexercise (3-RIR: 32.2 ± 55.3%; 0-RIR: 40.8 ± 66.0%) or for CK and barbell kinetics ",
+      "final_rank_of_gold": 45,
+      "first_stage_rank_of_gold": 44,
+      "top1_returned": {
+        "doc_id": "euro-02328-01",
+        "title": "Effect of the Repetitions-In-Reserve Resistance Training Strategy on Bench Press Performance, Perceived Effort, and Recovery in Trained Men",
+        "text_head": "otocols consisted of 4 sets at 80% of 1 repetition maximum (1RM) to a self-reported 3-RIR and a fifth set to failure or all 5 sets to failure (0-RIR). Barbell kinetics (velocity, rate of force development, and impulse), repetition volume, total work, and ratings of perceived exertion (RPE) were quan"
+      },
+      "why": "The GOLD passage is from the same document as one of the top 5 returned, but it is a different chunk that does not directly answer the specific query about training to failure on every set."
+    }
+  },
+  "all_labelled": [
+    {
+      "qid": "hw-000",
+      "query": "legs are destroyed 2 days after squats is that normal or did i hurt something",
+      "gold_doc_id": "euro-02744-01",
+      "gold_parent_id": "euro-02744",
+      "gold_category": "recovery",
+      "final_rank": 34,
+      "first_stage_rank": 16,
+      "top5": [
+        "euro-02900-01",
+        "euro-02828-01",
+        "euro-02738-02",
+        "euro-02904-01",
+        "euro-02739-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday gym vocabulary while the gold passage employs clinical or academic terminology, creating a significant lexical gap that prevents effective matching."
+    },
+    {
+      "qid": "hw-002",
+      "query": "does creatine actually do anything or is it a waste of money",
+      "gold_doc_id": "euro-02565-00",
+      "gold_parent_id": "euro-02565",
+      "gold_category": "nutrition",
+      "final_rank": 34,
+      "first_stage_rank": 12,
+      "top5": [
+        "euro-02255-03",
+        "euro-02255-00",
+        "euro-02565-01",
+        "euro-02561-01",
+        "euro-02255-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday language about creatine's effectiveness, while the gold passage employs clinical and academic vocabulary focusing on specific studies in older adults, leading to a mismatch in terminology and context."
+    },
+    {
+      "qid": "hw-003",
+      "query": "can i build muscle and lose fat at the same time",
+      "gold_doc_id": "euro-02511-03",
+      "gold_parent_id": "euro-02511",
+      "gold_category": "nutrition",
+      "final_rank": 23,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-02163-01",
+        "euro-02163-02",
+        "euro-02933-01",
+        "euro-02566-02",
+        "euro-02163-00"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that hinders retrieval.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-004",
+      "query": "my knee hurts when i squat deep should i stop squatting",
+      "gold_doc_id": "euro-02900-00",
+      "gold_parent_id": "euro-02900",
+      "gold_category": "injury_contraindication",
+      "final_rank": 15,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-02411-01",
+        "euro-02900-01",
+        "euro-02428-02",
+        "wger-00155-01",
+        "wger-00474-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday language about knee pain during squats, while the gold passage employs clinical terminology focused on patellofemoral joint stress, creating a significant vocabulary gap between the question and answer.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-007",
+      "query": "is coffee before the gym actually helping or is it placebo",
+      "gold_doc_id": "euro-02593-00",
+      "gold_parent_id": "euro-02593",
+      "gold_category": "nutrition",
+      "final_rank": 8,
+      "first_stage_rank": 1,
+      "top5": [
+        "euro-02592-02",
+        "euro-02785-03",
+        "euro-02616-02",
+        "euro-02589-01",
+        "euro-02334-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday terms related to fitness and coffee consumption, while the gold passage employs more clinical and academic vocabulary, leading to a mismatch in terminology that could hinder retrieval.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-009",
+      "query": "stretching before lifting good or bad",
+      "gold_doc_id": "euro-02473-00",
+      "gold_parent_id": "euro-02473",
+      "gold_category": "exercise_technique",
+      "final_rank": 24,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-02754-01",
+        "wger-00504-01",
+        "wger-00615-01",
+        "euro-02800-02",
+        "wger-00474-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical or academic terms related to stretching effects, creating a significant lexical gap between the query and the answer.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-010",
+      "query": "does foam rolling actually do anything for sore muscles",
+      "gold_doc_id": "euro-02801-02",
+      "gold_parent_id": "euro-02801",
+      "gold_category": "recovery",
+      "final_rank": 9,
+      "first_stage_rank": 33,
+      "top5": [
+        "euro-02754-00",
+        "euro-02802-02",
+        "euro-02802-01",
+        "euro-02799-02",
+        "euro-02735-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday language about foam rolling, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that hinders retrieval."
+    },
+    {
+      "qid": "hw-011",
+      "query": "i only sleep 5 hours a night will that kill my gains",
+      "gold_doc_id": "euro-02767-00",
+      "gold_parent_id": "euro-02767",
+      "gold_category": "recovery",
+      "final_rank": 47,
+      "first_stage_rank": 3,
+      "top5": [
+        "euro-02775-02",
+        "euro-02779-02",
+        "euro-02500-01",
+        "euro-02775-00",
+        "euro-02775-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday language about sleep and fitness gains, while the gold passage is from a study using academic vocabulary, focusing on single-night sleep extension effects, which doesn't directly address the user's concern about long-term impacts of 5 hours of sleep.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-013",
+      "query": "am i overtraining always tired and my lifts are going down",
+      "gold_doc_id": "euro-02769-02",
+      "gold_parent_id": "euro-02769",
+      "gold_category": "recovery",
+      "final_rank": 16,
+      "first_stage_rank": 15,
+      "top5": [
+        "euro-02155-02",
+        "euro-02161-00",
+        "euro-02330-02",
+        "euro-02790-01",
+        "euro-02235-00"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday fitness terms, while the gold passage employs clinical and academic vocabulary without overlapping key terms, creating a significant semantic gap."
+    },
+    {
+      "qid": "hw-014",
+      "query": "im 45 is it too late to start lifting weights",
+      "gold_doc_id": "euro-02888-01",
+      "gold_parent_id": "euro-02888",
+      "gold_category": "injury_contraindication",
+      "final_rank": 31,
+      "first_stage_rank": 37,
+      "top5": [
+        "wger-00214-00",
+        "euro-02862-00",
+        "euro-02973-02",
+        "euro-02436-02",
+        "euro-02953-02"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday language about starting weightlifting at age 45, while the gold passage employs clinical and academic terminology focused on resistance exercise programs for females irrespective of menopause status, with minimal overlap in vocabulary."
+    },
+    {
+      "qid": "hw-017",
+      "query": "does lifting help with type 2 diabetes and blood sugar",
+      "gold_doc_id": "euro-02107-02",
+      "gold_parent_id": "euro-02107",
+      "gold_category": "training_programming",
+      "final_rank": 40,
+      "first_stage_rank": 2,
+      "top5": [
+        "euro-03095-01",
+        "euro-03095-02",
+        "euro-02989-01",
+        "euro-02398-01",
+        "euro-02116-00"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that hinders retrieval.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-018",
+      "query": "lower back hurts after deadlifts what am i doing wrong",
+      "gold_doc_id": "wger-00074-01",
+      "gold_parent_id": "wger-00074",
+      "gold_category": "exercise_technique",
+      "final_rank": 12,
+      "first_stage_rank": 3,
+      "top5": [
+        "wger-00474-01",
+        "euro-02159-02",
+        "wger-00605-00",
+        "wger-00674-00",
+        "euro-02159-01"
+      ],
+      "label": "reranker_demotion",
+      "why": "The query uses everyday gym vocabulary related to deadlifts causing lower back pain, while the gold passage discusses kettlebell deadlift techniques in a more technical manner without directly addressing the user's specific concern about pain.",
+      "label_llm": "lexical_gap"
+    },
+    {
+      "qid": "hw-020",
+      "query": "kneecap pain going down stairs after leg day",
+      "gold_doc_id": "euro-02874-01",
+      "gold_parent_id": "euro-02874",
+      "gold_category": "injury_contraindication",
+      "final_rank": 20,
+      "first_stage_rank": 32,
+      "top5": [
+        "euro-02913-02",
+        "euro-02902-01",
+        "euro-02907-02",
+        "euro-02830-02",
+        "wger-00480-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday fitness terms, while the gold passage employs clinical terminology related to physical therapy exercises for PFPS, creating a significant vocabulary gap between the question and answer."
+    },
+    {
+      "qid": "hw-022",
+      "query": "i have high blood pressure is heavy lifting dangerous for me",
+      "gold_doc_id": "euro-02282-02",
+      "gold_parent_id": "euro-02282",
+      "gold_category": "training_programming",
+      "final_rank": 27,
+      "first_stage_rank": 12,
+      "top5": [
+        "euro-02394-02",
+        "euro-03030-02",
+        "euro-02457-00",
+        "euro-02364-00",
+        "euro-02790-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday language about high blood pressure and lifting, while the gold passage employs clinical terms discussing exercise modalities and blood pressure improvements, leading to a mismatch in terminology."
+    },
+    {
+      "qid": "hw-024",
+      "query": "do i need to train to failure on every set",
+      "gold_doc_id": "euro-02328-02",
+      "gold_parent_id": "euro-02328",
+      "gold_category": "training_programming",
+      "final_rank": 45,
+      "first_stage_rank": 44,
+      "top5": [
+        "euro-02328-01",
+        "euro-02169-01",
+        "euro-02169-00",
+        "euro-02169-03",
+        "euro-02328-00"
+      ],
+      "label": "wrong_chunk_same_document",
+      "why": "The GOLD passage is from the same document as one of the top 5 returned, but it is a different chunk that does not directly answer the specific query about training to failure on every set."
+    },
+    {
+      "qid": "hw-028",
+      "query": "best ab exercise i can do at home with no equipment",
+      "gold_doc_id": "wger-00602-00",
+      "gold_parent_id": "wger-00602",
+      "gold_category": "exercise_technique",
+      "final_rank": 36,
+      "first_stage_rank": 26,
+      "top5": [
+        "wger-00419-00",
+        "wger-00363-00",
+        "wger-00037-00",
+        "euro-02227-02",
+        "wger-00539-00"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday terms like 'ab exercise' and 'at home', while the gold passage is more detailed and specific in its description, leading to a mismatch in terminology that could cause retrieval issues."
+    },
+    {
+      "qid": "hw-037",
+      "query": "i lose weight then gain it all back what actually works long term",
+      "gold_doc_id": "euro-02932-02",
+      "gold_parent_id": "euro-02932",
+      "gold_category": "injury_contraindication",
+      "final_rank": 28,
+      "first_stage_rank": 37,
+      "top5": [
+        "euro-03024-01",
+        "euro-03227-02",
+        "euro-03206-00",
+        "euro-03069-01",
+        "euro-02653-02"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday language about weight loss, while the gold passage employs clinical and academic terminology, creating a significant vocabulary gap that likely hindered retrieval."
+    },
+    {
+      "qid": "hw-038",
+      "query": "does running kill my leg gains if i lift the same day",
+      "gold_doc_id": "euro-02147-00",
+      "gold_parent_id": "euro-02147",
+      "gold_category": "training_programming",
+      "final_rank": 21,
+      "first_stage_rank": 10,
+      "top5": [
+        "euro-02430-04",
+        "euro-02430-02",
+        "euro-02430-03",
+        "euro-02899-01",
+        "euro-02430-01"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday fitness vocabulary, while the gold passage employs clinical and academic terminology, creating a significant lexical gap that prevents accurate retrieval."
+    },
+    {
+      "qid": "hw-039",
+      "query": "HIIT or steady state cardio for fat loss",
+      "gold_doc_id": "euro-02300-02",
+      "gold_parent_id": "euro-02300",
+      "gold_category": "training_programming",
+      "final_rank": 48,
+      "first_stage_rank": 14,
+      "top5": [
+        "euro-02221-01",
+        "euro-02943-00",
+        "euro-02207-00",
+        "euro-02131-03",
+        "euro-02316-02"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday fitness terms ('HIIT', 'steady state cardio'), while the gold passage employs more clinical/academic terminology, leading to a mismatch in vocabulary and context."
+    },
+    {
+      "qid": "hw-040",
+      "query": "how much protein is in an egg",
+      "gold_doc_id": "usda-01949-00",
+      "gold_parent_id": "usda-01949",
+      "gold_category": "nutrition_facts",
+      "final_rank": 16,
+      "first_stage_rank": 5,
+      "top5": [
+        "usda-02007-00",
+        "usda-00745-00",
+        "euro-02962-02",
+        "usda-01597-00",
+        "usda-00942-00"
+      ],
+      "label": "reranker_demotion",
+      "why": "The system retrieved different chunks from similar food categories instead of the specific hard-boiled egg protein content as requested.",
+      "label_llm": "wrong_chunk_same_document"
+    },
+    {
+      "qid": "hw-042",
+      "query": "is peanut butter good for bulking",
+      "gold_doc_id": "usda-01372-00",
+      "gold_parent_id": "usda-01372",
+      "gold_category": "nutrition_facts",
+      "final_rank": 29,
+      "first_stage_rank": 13,
+      "top5": [
+        "usda-01969-00",
+        "usda-01272-00",
+        "usda-01434-00",
+        "usda-01625-00",
+        "usda-01862-00"
+      ],
+      "label": "lexical_gap",
+      "why": "The query uses everyday vocabulary ('peanut butter for bulking') while the gold passage focuses on nutritional details of peanut spread, which does not directly address the fitness-related context implied in the user's question."
+    }
+  ]
+}

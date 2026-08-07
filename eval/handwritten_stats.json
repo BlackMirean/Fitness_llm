@@ -1,0 +1,53 @@
+{
+  "n_written": 45,
+  "n_kept": 33,
+  "n_dropped_no_answer_in_corpus": 12,
+  "drop_rate": 0.2667,
+  "gold_ids_not_in_corpus": [],
+  "confidence_mix": {
+    "medium": 17,
+    "high": 16
+  },
+  "category_mix": {
+    "recovery": 4,
+    "nutrition": 7,
+    "injury_contraindication": 4,
+    "training_programming": 6,
+    "exercise_technique": 8,
+    "body_composition": 1,
+    "nutrition_facts": 3
+  },
+  "source_mix": {
+    "europepmc": 23,
+    "wger": 7,
+    "usda_fdc_sr_legacy": 3
+  },
+  "dropped_examples": [
+    {
+      "qi": 1,
+      "query": "how much protein do i actually need per day if im 80kg and lifting 4 times a week",
+      "reason": "candidates cover protein timing/distribution and supplements, none give a g/kg daily intake target"
+    },
+    {
+      "qi": 6,
+      "query": "should i rest 1 minute or 3 minutes between sets if i want size",
+      "reason": "rest-interval studies are on plyometric/explosive performance, none report hypertrophy outcomes"
+    },
+    {
+      "qi": 8,
+      "query": "whats a high protein food thats not chicken breast",
+      "reason": "all four candidates are chicken breast products"
+    },
+    {
+      "qi": 12,
+      "query": "should i do cardio after weights or before",
+      "reason": "candidates are generic cardio exercise descriptions with no sequencing information"
+    },
+    {
+      "qi": 15,
+      "query": "is it safe to lift weights while pregnant",
+      "reason": "no candidate mentions pregnancy; three are dumbbell exercise entries and one is a malaria drug trial"
+    }
+  ],
+  "protocol": "queries written before looking at the corpus; candidate pool = BM25 top-20 UNION MiniLM-zero-shot top-20 UNION BGE-small-zero-shot top-20; qwen2.5-14b graded every pooled pair 0-3 and the top-4 formed a shortlist; a single adjudicator then picked the one gold chunk per query or dropped the query. Known bias: gold can only be a chunk that at least one of the three first-stage systems surfaced in its top-20 (standard TREC pooling bias), so those systems' recall is mildly optimistic."
+}

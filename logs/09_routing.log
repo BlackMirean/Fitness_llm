@@ -1,0 +1,27 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ cd .
++ python3 src/stage9_routing.py --workers 6
+queries: 101  boundary: 23  seeds: [20250804, 20250805, 20250806]
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=300)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=300)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=300)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=300)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=300)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=300)

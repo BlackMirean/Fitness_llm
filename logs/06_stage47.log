@@ -1,0 +1,94 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ cd .
++ PY=python3
++ pgrep -f diagnose.py
++ python3 src/stage4_failures.py --ce_dir models/ce_full_s20250804 --qset synthetic --n_sample 50
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15172.17it/s]
+base pipeline: Hybrid-weighted(alpha=0.9) over BM25 + BAAI/bge-small-en-v1.5 (zero-shot)
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 14540.95it/s]
+synthetic: 22 failures out of 421 (recall@5 = 0.948)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+  [ollama err] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=600)
+[write] results/stage4_failures_synthetic.json
+{
+  "reranker_demotion": 0.7727,
+  "wrong_chunk_same_document": 0.1818,
+  "lexical_gap": 0.0455
+}
++ python3 src/stage4_failures.py --ce_dir models/ce_full_s20250804 --qset handwritten --n_sample 50
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13607.88it/s]
+base pipeline: Hybrid-weighted(alpha=0.9) over BM25 + BAAI/bge-small-en-v1.5 (zero-shot)
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 15531.31it/s]
+handwritten: 21 failures out of 33 (recall@5 = 0.364)
+[write] results/stage4_failures_handwritten.json
+{
+  "lexical_gap": 0.5714,
+  "reranker_demotion": 0.381,
+  "wrong_chunk_same_document": 0.0476
+}
++ python3 src/stage7.py --dssm_dir models/dssm_infonce_s20250804
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15336.48it/s]
+[7.1] size=500 ov=0 n_chunks=8506 synthR@5(BM25)=0.895 synthR@5(dense)=0.955
+[7.1] size=500 ov=150 n_chunks=10580 synthR@5(BM25)=0.900 synthR@5(dense)=0.960
+[7.1] size=900 ov=0 n_chunks=5313 synthR@5(BM25)=0.893 synthR@5(dense)=0.952
+[7.1] size=900 ov=150 n_chunks=5659 synthR@5(BM25)=0.900 synthR@5(dense)=0.957
+[7.1] size=1500 ov=0 n_chunks=4230 synthR@5(BM25)=0.903 synthR@5(dense)=0.941
+[7.1] size=1500 ov=150 n_chunks=4244 synthR@5(BM25)=0.907 synthR@5(dense)=0.938
+[write] results/stage7_retrieval_upgrades.json
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12343.94it/s]
+[7.2] synthetic none   BM25             R@5=0.831 pool=100%
+[7.2] synthetic none   DSSM-infonce     R@5=0.960 pool=100%
+[7.2] synthetic rule   BM25             R@5=0.724 pool=51%
+[7.2] synthetic rule   DSSM-infonce     R@5=0.810 pool=51%
+[7.2] synthetic oracle BM25             R@5=0.888 pool=16%
+[7.2] synthetic oracle DSSM-infonce     R@5=0.971 pool=16%
+[7.2] handwritten none   BM25             R@5=0.364 pool=100%
+[7.2] handwritten none   DSSM-infonce     R@5=0.545 pool=100%
+[7.2] handwritten rule   BM25             R@5=0.303 pool=25%
+[7.2] handwritten rule   DSSM-infonce     R@5=0.455 pool=25%
+[7.2] handwritten oracle BM25             R@5=0.485 pool=14%
+[7.2] handwritten oracle DSSM-infonce     R@5=0.667 pool=14%
+[write] results/stage7_retrieval_upgrades.json

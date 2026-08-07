@@ -1,0 +1,14 @@
+# Pinned loosely on purpose: the results in RESULTS.md were produced with these
+# libraries in mid-2026 on CUDA 12. Retrieval metrics are reproducible across
+# minor versions; generation stages depend on the Ollama model, not on these.
+torch>=2.4
+transformers>=4.44
+rank_bm25>=0.2.2
+numpy>=1.26
+requests>=2.32
+matplotlib>=3.8
+datasets>=2.20
+jsonschema>=4.21
+
+# The generator runs through a local Ollama server, not through this package:
+#   ollama pull qwen2.5-14b-instruct-q4km

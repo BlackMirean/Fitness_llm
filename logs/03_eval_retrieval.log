@@ -1,0 +1,116 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ cd .
++ python3 src/eval_retrieval.py --dssm_dirs models/dssm_infonce_s20250804 models/dssm_infonce_s20250805 models/dssm_infonce_s20250806 models/dssm_orig_pairwise models/dssm_bertbase_infonce --ce_dirs models/ce_layer11_s20250804 models/ce_layer11_s20250805 models/ce_layer11_s20250806 --out results/stage2_retrieval.json
+{'synthetic': 421, 'handwritten': 33} dev: 150
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 17420.59it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14350.97it/s]
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15306.05it/s]
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11666.26it/s]
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14795.99it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13440.90it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13777.69it/s]
+dev NDCG@10: {
+  "BM25": 0.756547133735101,
+  "Dense-zeroshot-MiniLM": 0.7731028907011512,
+  "Dense-zeroshot-BGEsmall": 0.8317057438031722,
+  "dssm_infonce_s20250804": 0.8115042686258751,
+  "dssm_infonce_s20250805": 0.8078000499948916,
+  "dssm_infonce_s20250806": 0.8125388963861522,
+  "dssm_orig_pairwise": 0.002006866637759875,
+  "dssm_bertbase_infonce": 0.1339026231795665
+}
+best dense arm on dev: Dense-zeroshot-BGEsmall
+[synthetic] BM25                                   R@5=0.831 NDCG@10=0.736
+[synthetic] Dense-zeroshot-MiniLM                  R@5=0.919 NDCG@10=0.759
+[synthetic] Dense-zeroshot-BGEsmall                R@5=0.962 NDCG@10=0.823
+[synthetic] dssm_infonce_s20250804                 R@5=0.960 NDCG@10=0.799
+[synthetic] dssm_infonce_s20250805                 R@5=0.955 NDCG@10=0.800
+[synthetic] dssm_infonce_s20250806                 R@5=0.945 NDCG@10=0.795
+[synthetic] dssm_orig_pairwise                     R@5=0.000 NDCG@10=0.000
+[synthetic] dssm_bertbase_infonce                  R@5=0.107 NDCG@10=0.086
+[synthetic] Hybrid-RRF(BM25+Dense-zeroshot-BGEsmall) R@5=0.945 NDCG@10=0.818
+[synthetic] Hybrid-weighted(alpha=0.9)             R@5=0.967 NDCG@10=0.838
+[handwritten] BM25                                   R@5=0.364 NDCG@10=0.337
+[handwritten] Dense-zeroshot-MiniLM                  R@5=0.606 NDCG@10=0.484
+[handwritten] Dense-zeroshot-BGEsmall                R@5=0.485 NDCG@10=0.393
+[handwritten] dssm_infonce_s20250804                 R@5=0.545 NDCG@10=0.425
+[handwritten] dssm_infonce_s20250805                 R@5=0.515 NDCG@10=0.422
+[handwritten] dssm_infonce_s20250806                 R@5=0.545 NDCG@10=0.390
+[handwritten] dssm_orig_pairwise                     R@5=0.000 NDCG@10=0.000
+[handwritten] dssm_bertbase_infonce                  R@5=0.000 NDCG@10=0.000
+[handwritten] Hybrid-RRF(BM25+Dense-zeroshot-BGEsmall) R@5=0.576 NDCG@10=0.459
+[handwritten] Hybrid-weighted(alpha=0.9)             R@5=0.545 NDCG@10=0.409
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 12537.44it/s]
+[synthetic] ce_layer11_s20250804 K= 10  NDCG@10=0.786 (delta -0.0526, p=0.002) rerank_p50=12ms
+[synthetic] ce_layer11_s20250804 K= 20  NDCG@10=0.768 (delta -0.0702, p=0.000) rerank_p50=23ms
+[synthetic] ce_layer11_s20250804 K= 50  NDCG@10=0.747 (delta -0.0909, p=0.000) rerank_p50=42ms
+[synthetic] ce_layer11_s20250804 K=100  NDCG@10=0.731 (delta -0.1071, p=0.000) rerank_p50=90ms
+[handwritten] ce_layer11_s20250804 K= 10  NDCG@10=0.367 (delta -0.0425, p=0.380) rerank_p50=12ms
+[handwritten] ce_layer11_s20250804 K= 20  NDCG@10=0.394 (delta -0.0152, p=0.840) rerank_p50=22ms
+[handwritten] ce_layer11_s20250804 K= 50  NDCG@10=0.288 (delta -0.1214, p=0.096) rerank_p50=42ms
+[handwritten] ce_layer11_s20250804 K=100  NDCG@10=0.268 (delta -0.1414, p=0.036) rerank_p50=90ms
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 14148.31it/s]
+[synthetic] ce_layer11_s20250805 K= 10  NDCG@10=0.776 (delta -0.0622, p=0.000) rerank_p50=12ms
+[synthetic] ce_layer11_s20250805 K= 20  NDCG@10=0.757 (delta -0.0809, p=0.000) rerank_p50=22ms
+[synthetic] ce_layer11_s20250805 K= 50  NDCG@10=0.730 (delta -0.1078, p=0.000) rerank_p50=42ms
+[synthetic] ce_layer11_s20250805 K=100  NDCG@10=0.717 (delta -0.1211, p=0.000) rerank_p50=90ms
+[handwritten] ce_layer11_s20250805 K= 10  NDCG@10=0.346 (delta -0.0636, p=0.158) rerank_p50=13ms
+[handwritten] ce_layer11_s20250805 K= 20  NDCG@10=0.357 (delta -0.0518, p=0.476) rerank_p50=23ms
+[handwritten] ce_layer11_s20250805 K= 50  NDCG@10=0.282 (delta -0.1274, p=0.088) rerank_p50=41ms
+[handwritten] ce_layer11_s20250805 K=100  NDCG@10=0.253 (delta -0.1559, p=0.022) rerank_p50=90ms
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13968.74it/s]
+[synthetic] ce_layer11_s20250806 K= 10  NDCG@10=0.783 (delta -0.0556, p=0.002) rerank_p50=12ms
+[synthetic] ce_layer11_s20250806 K= 20  NDCG@10=0.765 (delta -0.0730, p=0.000) rerank_p50=22ms
+[synthetic] ce_layer11_s20250806 K= 50  NDCG@10=0.741 (delta -0.0972, p=0.000) rerank_p50=50ms
+[synthetic] ce_layer11_s20250806 K=100  NDCG@10=0.727 (delta -0.1115, p=0.000) rerank_p50=117ms
+[handwritten] ce_layer11_s20250806 K= 10  NDCG@10=0.362 (delta -0.0477, p=0.310) rerank_p50=16ms
+[handwritten] ce_layer11_s20250806 K= 20  NDCG@10=0.377 (delta -0.0324, p=0.598) rerank_p50=31ms
+[handwritten] ce_layer11_s20250806 K= 50  NDCG@10=0.274 (delta -0.1353, p=0.042) rerank_p50=53ms
+[handwritten] ce_layer11_s20250806 K=100  NDCG@10=0.239 (delta -0.1707, p=0.012) rerank_p50=90ms
+[latency] BM25: p50=5.4ms
+[latency] Dense-zeroshot-BGEsmall: p50=15.4ms
+[latency] Hybrid-weighted(alpha=0.9): p50=93.1ms
+[write] results/stage2_retrieval.json
++ echo STAGE2_EVAL_DONE
+STAGE2_EVAL_DONE

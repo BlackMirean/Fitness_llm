@@ -1,0 +1,164 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ cd .
++ PY=python3
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ sleep 30
++ pgrep -f gen_plans.py
++ echo GEN_PLANS_FINISHED
+GEN_PLANS_FINISHED
++ sleep 10
++ python3 src/stage9_routing.py --workers 1
+queries: 101  boundary: 23  seeds: [20250804, 20250805, 20250806]
+  seed 20250804: model_only acc=0.931  model+rules acc=0.881 (75s)
+  seed 20250805: model_only acc=0.931  model+rules acc=0.881 (71s)
+  seed 20250806: model_only acc=0.931  model+rules acc=0.881 (72s)
+[write] results/stage9_intent_routing.json
+
+=== STAGE 9 ===
+rules_only        acc=0.832 macroF1=0.846 boundary=0.435
+model_only        acc=0.931±0.000 macroF1=0.934 boundary=0.739
+model_plus_rules  acc=0.881±0.000 macroF1=0.891 boundary=0.609
+directions (seed0):
+  rules_only        missed_safety=0.167 false_refusal=0.000 over_answer=0.294 spurious_write=0.011
+  model_only        missed_safety=0.000 false_refusal=0.000 over_answer=0.118 spurious_write=0.000
+  model_plus_rules  missed_safety=0.000 false_refusal=0.000 over_answer=0.118 spurious_write=0.000
+rule fallback: rescued 0.0, damaged 5.0, net -5.0 per seed (n=101)
+excluded (no response): 0/303; unparseable rate: 0.0%; mean attempts 1.00
++ python3 src/eval_plans.py
+records: 720
+[write] results/stage5_structured_output.json
+[write] results/stage6_constraints.json
+[write] results/stage6_examples.json
+
+=== STAGE 5 ===
+A: schema_valid=0.000+-0.000 field_compl=0.061 repair=0.00 lat_p50=27.3s p95=100.0s n=180
+B: schema_valid=0.833+-0.100 field_compl=0.910 repair=0.00 lat_p50=30.5s p95=95.1s n=180
+C: schema_valid=0.911+-0.067 field_compl=0.993 repair=0.30 lat_p50=35.1s p95=114.7s n=180
+D: schema_valid=0.911+-0.098 field_compl=0.999 repair=2.16 lat_p50=87.6s p95=219.6s n=180
+
+=== STAGE 6 (overall plan-level violation rate) ===
+A: viol_rate=0.022 (excl R1-low 0.022)+-0.025 viol/plan=0.02 usable&compliant=0.000
+B: viol_rate=0.911 (excl R1-low 0.883)+-0.048 viol/plan=5.02 usable&compliant=0.000
+C: viol_rate=0.994 (excl R1-low 0.961)+-0.010 viol/plan=5.32 usable&compliant=0.000
+D: viol_rate=0.906 (excl R1-low 0.717)+-0.035 viol/plan=3.01 usable&compliant=0.089
+
+=== STAGE 6 arm D before -> after domain loop, by rule ===
+  R1_weekly_volume: 98.3% -> 68.9%
+  R2_protein_g_per_kg: 61.7% -> 37.8%
+  R3_macro_consistency: 48.9% -> 38.3%
+  R4_calorie_direction: 67.8% -> 40.0%
+  R5_injury_contraindication: 7.8% -> 2.2%
+  R6_equipment_availability: 23.9% -> 2.2%
+  R7_progression_rate: 6.1% -> 2.8%
++ python3 src/failure_injection.py
+[PASS] 1. malformed / non-JSON model output: no exception raised; 2/5 salvaged, 3/5 correctly reported as unparseable
+[PASS] 2. schema validation of unparseable / nonsense payloads: None -> 1 error(s); junk object -> 4 error(s)
+[PASS] 3. retrieval returns nothing usable: gibberish query returned 10 candidates all with score 0.000; empty filter handled=True; metrics on an empty ranking = recall@5 0.0, ndcg@10 0.0
+[PASS] 4. domain validator on degenerate plans: no exception raised; every degenerate plan reported skipped rules = True; violations falsely reported = 0
+[PASS] 5. validator never satisfied (real data from the stage-6 run): 163/180 arm-D requests still violated a rule at the end; 0 exceeded the 2-round cap (must be 0); 6 ended up with MORE violations than they started with
+[PASS] 6. pathological plan -> bounded feedback: 40 violations across 7 rules; feedback message capped at 12 bullet lines / 1522 chars
+[PASS] 7. field-completeness on a partial payload: field_completeness = 0.348
+[write] results/stage8_failure_injection.json
+
+7/7 cases pass
++ python3 src/make_figures.py
+figures: ['architecture.png', 'stage2_retrieval_handwritten.png', 'stage2_retrieval_synthetic.png', 'stage3_latency_breakdown.png', 'stage3_rerank_gain_curve.png', 'stage4_failure_modes.png', 'stage56_structured_output.png', 'stage6_constraint_violations.png', 'stage7_chunk_grid.png', 'stage7_metadata_prefilter.png']
++ python3 src/make_report.py
+[write] RESULTS.md  (397 lines)
++ echo FINISH_ALL_DONE
+FINISH_ALL_DONE

@@ -1,0 +1,135 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ cd .
++ PY=python3
++ python3 src/train_ce.py --backbone bert-base-uncased --negatives eval/ce_negatives.jsonl --unfreeze full --epochs 3 --seed 20250804 --out models/ce_full_s20250804
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14005.41it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+src/train_ce.py:100: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable 109,483,778/109,483,778  unfreeze=full
+CE examples: 6000 (1200 pos)
+  epoch 0: loss=0.4343 (23s)
+  epoch 1: loss=0.2673 (45s)
+  epoch 2: loss=0.2178 (67s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.63it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.63it/s]
+[write] models/ce_full_s20250804/train_meta.json
+saved -> models/ce_full_s20250804
++ pgrep -f eval_retrieval.py
++ sleep 20
++ pgrep -f eval_retrieval.py
++ sleep 20
++ pgrep -f eval_retrieval.py
++ python3 src/eval_retrieval.py --dssm_dirs models/dssm_infonce_s20250804 --ce_dirs models/ce_full_s20250804 --out results/stage3_ce_fullunfreeze.json
+{'synthetic': 421, 'handwritten': 33} dev: 150
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15294.67it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14650.73it/s]
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13937.71it/s]
+dev NDCG@10: {
+  "BM25": 0.756547133735101,
+  "Dense-zeroshot-MiniLM": 0.7731028907011512,
+  "Dense-zeroshot-BGEsmall": 0.8317057438031722,
+  "dssm_infonce_s20250804": 0.8115042686258751
+}
+best dense arm on dev: Dense-zeroshot-BGEsmall
+[synthetic] BM25                                   R@5=0.831 NDCG@10=0.736
+[synthetic] Dense-zeroshot-MiniLM                  R@5=0.919 NDCG@10=0.759
+[synthetic] Dense-zeroshot-BGEsmall                R@5=0.962 NDCG@10=0.823
+[synthetic] dssm_infonce_s20250804                 R@5=0.960 NDCG@10=0.799
+[synthetic] Hybrid-RRF(BM25+Dense-zeroshot-BGEsmall) R@5=0.945 NDCG@10=0.818
+[synthetic] Hybrid-weighted(alpha=0.9)             R@5=0.967 NDCG@10=0.838
+[handwritten] BM25                                   R@5=0.364 NDCG@10=0.337
+[handwritten] Dense-zeroshot-MiniLM                  R@5=0.606 NDCG@10=0.484
+[handwritten] Dense-zeroshot-BGEsmall                R@5=0.485 NDCG@10=0.393
+[handwritten] dssm_infonce_s20250804                 R@5=0.545 NDCG@10=0.425
+[handwritten] Hybrid-RRF(BM25+Dense-zeroshot-BGEsmall) R@5=0.576 NDCG@10=0.459
+[handwritten] Hybrid-weighted(alpha=0.9)             R@5=0.545 NDCG@10=0.409
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13209.68it/s]
+[synthetic] ce_full_s20250804 K= 10  NDCG@10=0.844 (delta +0.0059, p=0.622) rerank_p50=13ms
+[synthetic] ce_full_s20250804 K= 20  NDCG@10=0.834 (delta -0.0042, p=0.744) rerank_p50=23ms
+[synthetic] ce_full_s20250804 K= 50  NDCG@10=0.822 (delta -0.0163, p=0.236) rerank_p50=43ms
+[synthetic] ce_full_s20250804 K=100  NDCG@10=0.819 (delta -0.0195, p=0.152) rerank_p50=92ms
+[handwritten] ce_full_s20250804 K= 10  NDCG@10=0.357 (delta -0.0523, p=0.298) rerank_p50=13ms
+[handwritten] ce_full_s20250804 K= 20  NDCG@10=0.336 (delta -0.0734, p=0.256) rerank_p50=23ms
+[handwritten] ce_full_s20250804 K= 50  NDCG@10=0.258 (delta -0.1517, p=0.036) rerank_p50=41ms
+[handwritten] ce_full_s20250804 K=100  NDCG@10=0.229 (delta -0.1804, p=0.022) rerank_p50=92ms
+[latency] BM25: p50=5.6ms
+[latency] Dense-zeroshot-BGEsmall: p50=9.9ms
+[latency] Hybrid-weighted(alpha=0.9): p50=88.2ms
+[write] results/stage3_ce_fullunfreeze.json
++ python3 src/diagnose.py --dssm_dirs models/dssm_orig_pairwise models/dssm_bertbase_infonce models/dssm_infonce_s20250804 --ce_dirs models/ce_layer11_s20250804 models/ce_full_s20250804
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15401.74it/s]
+dssm_orig_pairwise 0.9019638895988464
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14644.56it/s]
+dssm_bertbase_infonce 0.982434868812561
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11104.03it/s]
+dssm_infonce_s20250804 0.2984330654144287
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14199.29it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13462.39it/s]
+ce_layer11_s20250804 0.7133333333333334 0.96
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 15789.03it/s]
+ce_full_s20250804 0.8066666666666666 0.9866666666666667
+[write] results/diagnostics.json
++ echo FOLLOWUP_DONE
+FOLLOWUP_DONE

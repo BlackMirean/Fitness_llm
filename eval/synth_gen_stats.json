@@ -1,0 +1,32 @@
+{
+  "n_test_docs_sampled": 450,
+  "n_raw_test_queries": 900,
+  "n_after_llm_audit": 786,
+  "n_after_one_per_chunk_dedup_and_cap": 421,
+  "llm_audit_rejection_rate": 0.1267,
+  "rejection_reason_counts_non_exclusive": {
+    "not_answered_by_gold": 59,
+    "multiple_valid_golds": 19,
+    "unnatural_phrasing": 56,
+    "copied_verbatim": 9
+  },
+  "category_distribution_final": {
+    "training_programming": 54,
+    "exercise_technique": 71,
+    "nutrition": 61,
+    "recovery": 18,
+    "injury_contraindication": 36,
+    "special_population": 34,
+    "body_composition": 33,
+    "nutrition_facts": 114
+  },
+  "source_distribution_final": {
+    "europepmc": 263,
+    "usda_fdc_sr_legacy": 114,
+    "wger": 44
+  },
+  "n_train_queries": 1200,
+  "n_dev_queries": 150,
+  "generation_model": "qwen2.5-14b-instruct-q4km:latest",
+  "wall_seconds": 920.6
+}

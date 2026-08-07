@@ -1,0 +1,135 @@
+{
+  "embedding_collapse_check": {
+    "dssm_orig_pairwise": {
+      "n_docs_encoded": 2000,
+      "mean_pairwise_cosine_between_DIFFERENT_docs": 0.9019638895988464,
+      "std_pairwise_cosine": 0.14980217814445496,
+      "mean_vector_norm_before_renorm": 0.9627737998962402,
+      "per_dimension_std_mean": 0.009107261896133423,
+      "interpretation": "mean pairwise cosine near 1.0 with tiny std == representation collapse: every document has effectively the same embedding, so ranking by cosine is arbitrary.",
+      "train_meta": {
+        "objective": "pairwise",
+        "unfreeze": "pooler_only",
+        "pooling": "pooler",
+        "trainable_params": 590592,
+        "total_params": 109482240,
+        "loss_per_epoch": [
+          7.220289866129558,
+          7.483747561772664,
+          7.343942403793335,
+          6.718149105707805,
+          6.899097839991252,
+          6.467873520321316
+        ]
+      }
+    },
+    "dssm_bertbase_infonce": {
+      "n_docs_encoded": 2000,
+      "mean_pairwise_cosine_between_DIFFERENT_docs": 0.982434868812561,
+      "std_pairwise_cosine": 0.016841033473610878,
+      "mean_vector_norm_before_renorm": 0.836351215839386,
+      "per_dimension_std_mean": 0.015517634339630604,
+      "interpretation": "mean pairwise cosine near 1.0 with tiny std == representation collapse: every document has effectively the same embedding, so ranking by cosine is arbitrary.",
+      "train_meta": {
+        "objective": "infonce",
+        "unfreeze": "full",
+        "pooling": "pooler",
+        "trainable_params": 109482240,
+        "total_params": 109482240,
+        "loss_per_epoch": [
+          4.1658238834804955,
+          3.3651240004433527,
+          3.0178349018096924,
+          2.5243769354290433,
+          2.2616349723603992,
+          2.1840294467078314
+        ]
+      }
+    },
+    "dssm_infonce_s20250804": {
+      "n_docs_encoded": 2000,
+      "mean_pairwise_cosine_between_DIFFERENT_docs": 0.2984330654144287,
+      "std_pairwise_cosine": 0.11587946116924286,
+      "mean_vector_norm_before_renorm": 0.32254162430763245,
+      "per_dimension_std_mean": 0.04776125028729439,
+      "interpretation": "mean pairwise cosine near 1.0 with tiny std == representation collapse: every document has effectively the same embedding, so ranking by cosine is arbitrary.",
+      "train_meta": {
+        "objective": "infonce",
+        "unfreeze": "full",
+        "pooling": "mean",
+        "trainable_params": 22713216,
+        "total_params": 22713216,
+        "loss_per_epoch": [
+          0.11249438238640626,
+          0.05842266676740514,
+          0.0400133588247829,
+          0.037722606108420424,
+          0.03597763542913728,
+          0.029552986483193107
+        ]
+      }
+    }
+  },
+  "cross_encoder_check": {
+    "ce_layer11_s20250804": {
+      "n_dev_pairs": 150,
+      "pairwise_accuracy_vs_hardest_negative": 0.7133333333333334,
+      "pairwise_accuracy_vs_rank20_negative": 0.96,
+      "mean_score_gold": -1.0215799967447916,
+      "mean_score_hard_neg": -2.6227866490681966,
+      "mean_score_rank20_neg": -7.149427083333333,
+      "score_std_gold": 2.0414093851921025,
+      "score_std_hard_neg": 3.0500824275040452,
+      "train_meta": {
+        "backbone": "bert-base-uncased",
+        "unfreeze": "layer11",
+        "epochs": 3,
+        "batch": 32,
+        "lr": 2e-05,
+        "seed": 20250804,
+        "maxlen": 256,
+        "neg_per_pos": 4,
+        "n_examples": 6000,
+        "trainable_params": 7680002,
+        "total_params": 109483778,
+        "loss_per_epoch": [
+          0.4928822642501025,
+          0.3715886060885567,
+          0.3574305564005745
+        ],
+        "train_seconds": 16.4
+      },
+      "interpretation": "high accuracy against a rank-20 negative but ~chance accuracy against the rank-1 negative means the reranker learned the easy part of the problem and cannot resolve the top of the list, which is exactly where reranking has to win."
+    },
+    "ce_full_s20250804": {
+      "n_dev_pairs": 150,
+      "pairwise_accuracy_vs_hardest_negative": 0.8066666666666666,
+      "pairwise_accuracy_vs_rank20_negative": 0.9866666666666667,
+      "mean_score_gold": 0.17083892822265626,
+      "mean_score_hard_neg": -4.051153411865235,
+      "mean_score_rank20_neg": -9.308640950520834,
+      "score_std_gold": 2.6919293778375275,
+      "score_std_hard_neg": 4.685795241580659,
+      "train_meta": {
+        "backbone": "bert-base-uncased",
+        "unfreeze": "full",
+        "epochs": 3,
+        "batch": 32,
+        "lr": 2e-05,
+        "seed": 20250804,
+        "maxlen": 256,
+        "neg_per_pos": 4,
+        "n_examples": 6000,
+        "trainable_params": 109483778,
+        "total_params": 109483778,
+        "loss_per_epoch": [
+          0.4342984730865866,
+          0.2672874137838894,
+          0.21779280335189186
+        ],
+        "train_seconds": 67.0
+      },
+      "interpretation": "high accuracy against a rank-20 negative but ~chance accuracy against the rank-1 negative means the reranker learned the easy part of the problem and cannot resolve the top of the list, which is exactly where reranking has to win."
+    }
+  }
+}

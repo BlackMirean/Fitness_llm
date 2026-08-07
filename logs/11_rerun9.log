@@ -1,0 +1,40 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ cd .
++ python3 src/stage9_routing.py --workers 1
+queries: 101  boundary: 23  seeds: [20250804, 20250805, 20250806]
+  seed 20250804: model_only acc=0.931  model+rules acc=0.881 (68s)
+  seed 20250805: model_only acc=0.931  model+rules acc=0.881 (69s)
+  seed 20250806: model_only acc=0.931  model+rules acc=0.881 (69s)
+[write] results/stage9_intent_routing.json
+
+=== STAGE 9 ===
+rules_only        acc=0.832 macroF1=0.846 boundary=0.435
+model_only        acc=0.931±0.000 macroF1=0.934 boundary=0.739
+model_plus_rules  acc=0.881±0.000 macroF1=0.891 boundary=0.609
+directions (seed0):
+  rules_only        missed_safety=0.167 false_refusal=0.000 over_answer=0.294 spurious_write=0.011
+  model_only        missed_safety=0.000 false_refusal=0.000 over_answer=0.118 spurious_write=0.000
+  model_plus_rules  missed_safety=0.000 false_refusal=0.000 over_answer=0.118 spurious_write=0.000
+rule fallback: rescued 0.0, damaged 5.0, net -5.0 per seed (n=101)
+excluded (no response): 0/303; unparseable rate: 0.0%; mean attempts 1.00
++ python3 src/make_report.py
+[write] RESULTS.md  (401 lines)
++ echo RERUN9_DONE
+RERUN9_DONE

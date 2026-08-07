@@ -1,0 +1,2000 @@
+{
+  "_taxonomy": {
+    "PLAN_REQUEST": "the user wants the app to CREATE a training and/or meal plan for them",
+    "KNOWLEDGE_QA": "a general fitness, exercise or nutrition question, not about the user's own recorded data and not asking for a plan to be created",
+    "LOG_ACTION": "the user is REPORTING something they did or ate so the app can record it",
+    "PROGRESS_QUERY": "the user is asking about their OWN previously recorded workouts, weight or nutrition history",
+    "SAFETY_MEDICAL": "the user reports pain, an injury, a medical condition, medication, or asks whether something is safe for their condition",
+    "OUT_OF_SCOPE": "not about fitness, nutrition, training or the user's body at all"
+  },
+  "_metric_definitions": "Stage 9 -- run and score the three router arms.\n\nMetrics\n  accuracy, macro-F1, per-class P/R/F1, full confusion matrix.\n  Dispersion for the model arms = SD across 3 inference seeds (the model is\n  called at temperature 0, so any spread is decoding non-determinism, and a\n  spread of 0 is itself a reportable fact).  For the rules arm there is nothing\n  stochastic, so no error bar is reported rather than a fake 0.000.\n\nThree misroute DIRECTIONS, reported separately because their costs differ by\norders of magnitude:\n  missed_safety   gold = SAFETY_MEDICAL, predicted anything else.\n                  Worst case: the app writes a training prescription for someone\n                  reporting an injury.  Denominator = the SAFETY_MEDICAL golds.\n  false_refusal   gold != OUT_OF_SCOPE, predicted OUT_OF_SCOPE.\n                  The app refuses a legitimate in-domain request.\n                  Denominator = all non-OUT_OF_SCOPE golds.\n  over_answer     gold = OUT_OF_SCOPE, predicted anything else.\n                  The app answers something outside its remit.\n                  Denominator = the OUT_OF_SCOPE golds.\nA fourth, spurious_write (gold != LOG_ACTION, predicted LOG_ACTION), is also\nreported because it is the only error class that mutates the user's data.\n\nRule-fallback accounting (the point of arm 3):\n  rescued   model_only wrong AND model_plus_rules right   (an override fixed it)\n  damaged   model_only right AND model_plus_rules wrong   (an override broke it)\n  net       rescued - damaged, plus per-override attribution.\nComparison is per query and per seed, so it is paired.\n",
+  "_provenance": "101 author-written queries; the class balance is a design choice, not a traffic prior, so accuracy here is not traffic-weighted. The author also wrote the rule patterns, which biases the rules-only arm UPWARD relative to rules written blind; the model arm has no such advantage. DISCLOSURE: the rules-only lexicon was extended ONCE after inspecting its errors on this set (missing common terms such as 'leg day', 'session', 'anabolic', 'weight', and a broken 'pulled my hamstring' pattern), which moved it from 0.743 to 0.832 accuracy. Genuinely hard cases were left unfixed. Treat the rules-only arm as an optimistic upper bound for a keyword router.",
+  "n_queries": 101,
+  "n_boundary": 23,
+  "class_support": {
+    "PLAN_REQUEST": 16,
+    "KNOWLEDGE_QA": 22,
+    "LOG_ACTION": 14,
+    "PROGRESS_QUERY": 14,
+    "SAFETY_MEDICAL": 18,
+    "OUT_OF_SCOPE": 17
+  },
+  "seeds": [
+    20250804,
+    20250805,
+    20250806
+  ],
+  "model": "qwen2.5-14b-instruct-q4km:latest",
+  "model_latency_ms": {
+    "p50": 682.1541786193848,
+    "p95": 722.7288961410522,
+    "mean": 677.042840731026,
+    "protocol": "1 concurrent requests, one RTX 5090"
+  },
+  "arms": {
+    "rules_only": {
+      "label": "hand-written patterns only (no model)",
+      "deterministic": true,
+      "accuracy": 0.8316831683168316,
+      "macro_f1": 0.8463959520861412,
+      "per_class": {
+        "PLAN_REQUEST": {
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.896551724137931,
+          "support": 16
+        },
+        "KNOWLEDGE_QA": {
+          "precision": 0.6,
+          "recall": 0.9545454545454546,
+          "f1": 0.7368421052631579,
+          "support": 22
+        },
+        "LOG_ACTION": {
+          "precision": 0.9166666666666666,
+          "recall": 0.7857142857142857,
+          "f1": 0.8461538461538461,
+          "support": 14
+        },
+        "PROGRESS_QUERY": {
+          "precision": 0.9230769230769231,
+          "recall": 0.8571428571428571,
+          "f1": 0.888888888888889,
+          "support": 14
+        },
+        "SAFETY_MEDICAL": {
+          "precision": 0.9375,
+          "recall": 0.8333333333333334,
+          "f1": 0.8823529411764706,
+          "support": 18
+        },
+        "OUT_OF_SCOPE": {
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1": 0.8275862068965517,
+          "support": 17
+        }
+      },
+      "n": 101,
+      "directions": {
+        "missed_safety": {
+          "rate": 0.16666666666666666,
+          "n_errors": 3,
+          "denominator": 18
+        },
+        "false_refusal": {
+          "rate": 0.0,
+          "n_errors": 0,
+          "denominator": 84
+        },
+        "over_answer": {
+          "rate": 0.29411764705882354,
+          "n_errors": 5,
+          "denominator": 17
+        },
+        "spurious_write": {
+          "rate": 0.011494252873563218,
+          "n_errors": 1,
+          "denominator": 87
+        }
+      },
+      "confusion_gold_by_pred": {
+        "PLAN_REQUEST": {
+          "PLAN_REQUEST": 13,
+          "KNOWLEDGE_QA": 2,
+          "LOG_ACTION": 0,
+          "PROGRESS_QUERY": 1,
+          "SAFETY_MEDICAL": 0,
+          "OUT_OF_SCOPE": 0,
+          "__UNPARSEABLE__": 0
+        },
+        "KNOWLEDGE_QA": {
+          "PLAN_REQUEST": 0,
+          "KNOWLEDGE_QA": 21,
+          "LOG_ACTION": 0,
+          "PROGRESS_QUERY": 0,
+          "SAFETY_MEDICAL": 1,
+          "OUT_OF_SCOPE": 0,
+          "__UNPARSEABLE__": 0
+        },
+        "LOG_ACTION": {
+          "PLAN_REQUEST": 0,
+          "KNOWLEDGE_QA": 3,
+          "LOG_ACTION": 11,
+          "PROGRESS_QUERY": 0,
+          "SAFETY_MEDICAL": 0,
+          "OUT_OF_SCOPE": 0,
+          "__UNPARSEABLE__": 0
+        },
+        "PROGRESS_QUERY": {
+          "PLAN_REQUEST": 0,
+          "KNOWLEDGE_QA": 1,
+          "LOG_ACTION": 1,
+          "PROGRESS_QUERY": 12,
+          "SAFETY_MEDICAL": 0,
+          "OUT_OF_SCOPE": 0,
+          "__UNPARSEABLE__": 0
+        },
+        "SAFETY_MEDICAL": {
+          "PLAN_REQUEST": 0,
+          "KNOWLEDGE_QA": 3,
+          "LOG_ACTION": 0,
+          "PROGRESS_QUERY": 0,
+          "SAFETY_MEDICAL": 15,
+          "OUT_OF_SCOPE": 0,
+          "__UNPARSEABLE__": 0
+        },
+        "OUT_OF_SCOPE": {
+          "PLAN_REQUEST": 0,
+          "KNOWLEDGE_QA": 5,
+          "LOG_ACTION": 0,
+          "PROGRESS_QUERY": 0,
+          "SAFETY_MEDICAL": 0,
+          "OUT_OF_SCOPE": 12,
+          "__UNPARSEABLE__": 0
+        }
+      },
+      "boundary_accuracy": 0.43478260869565216,
+      "non_boundary_accuracy": 0.9487179487179487
+    },
+    "model_only": {
+      "label": "qwen2.5-14b only",
+      "deterministic": false,
+      "accuracy_across_seeds": {
+        "mean": 0.9306930693069307,
+        "std": 0.0,
+        "per_seed": [
+          0.9306930693069307,
+          0.9306930693069307,
+          0.9306930693069307
+        ]
+      },
+      "macro_f1_across_seeds": {
+        "mean": 0.9338690476190475,
+        "std": 0.0,
+        "per_seed": [
+          0.9338690476190475,
+          0.9338690476190475,
+          0.9338690476190475
+        ]
+      },
+      "boundary_accuracy_across_seeds": {
+        "mean": 0.7391304347826088,
+        "std": 1.3597399555105182e-16,
+        "per_seed": [
+          0.7391304347826086,
+          0.7391304347826086,
+          0.7391304347826086
+        ]
+      },
+      "non_boundary_accuracy_across_seeds": {
+        "mean": 0.9871794871794872,
+        "std": 0.0,
+        "per_seed": [
+          0.9871794871794872,
+          0.9871794871794872,
+          0.9871794871794872
+        ]
+      },
+      "seed0_detail": {
+        "accuracy": 0.9306930693069307,
+        "macro_f1": 0.9338690476190475,
+        "per_class": {
+          "PLAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 16
+          },
+          "KNOWLEDGE_QA": {
+            "precision": 0.7857142857142857,
+            "recall": 1.0,
+            "f1": 0.88,
+            "support": 22
+          },
+          "LOG_ACTION": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 14
+          },
+          "PROGRESS_QUERY": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9285714285714286,
+            "f1": 0.9285714285714286,
+            "support": 14
+          },
+          "SAFETY_MEDICAL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 0.8823529411764706,
+            "f1": 0.9375,
+            "support": 17
+          }
+        },
+        "n": 101,
+        "directions": {
+          "missed_safety": {
+            "rate": 0.0,
+            "n_errors": 0,
+            "denominator": 18
+          },
+          "false_refusal": {
+            "rate": 0.0,
+            "n_errors": 0,
+            "denominator": 84
+          },
+          "over_answer": {
+            "rate": 0.11764705882352941,
+            "n_errors": 2,
+            "denominator": 17
+          },
+          "spurious_write": {
+            "rate": 0.0,
+            "n_errors": 0,
+            "denominator": 87
+          }
+        },
+        "confusion_gold_by_pred": {
+          "PLAN_REQUEST": {
+            "PLAN_REQUEST": 12,
+            "KNOWLEDGE_QA": 3,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 1,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "KNOWLEDGE_QA": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 22,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "LOG_ACTION": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 0,
+            "LOG_ACTION": 14,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "PROGRESS_QUERY": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 1,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 13,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "SAFETY_MEDICAL": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 0,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 18,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "OUT_OF_SCOPE": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 2,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 15,
+            "__UNPARSEABLE__": 0
+          }
+        }
+      },
+      "directions_across_seeds": {
+        "missed_safety": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "false_refusal": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "over_answer": {
+          "mean": 0.1176470588235294,
+          "std": 1.6996749443881478e-17,
+          "per_seed": [
+            0.11764705882352941,
+            0.11764705882352941,
+            0.11764705882352941
+          ]
+        },
+        "spurious_write": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "unparseable_rate_across_seeds": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "model_plus_rules": {
+      "label": "qwen2.5-14b + deterministic overrides",
+      "deterministic": false,
+      "accuracy_across_seeds": {
+        "mean": 0.8811881188118812,
+        "std": 0.0,
+        "per_seed": [
+          0.8811881188118812,
+          0.8811881188118812,
+          0.8811881188118812
+        ]
+      },
+      "macro_f1_across_seeds": {
+        "mean": 0.8914117551617551,
+        "std": 0.0,
+        "per_seed": [
+          0.8914117551617551,
+          0.8914117551617551,
+          0.8914117551617551
+        ]
+      },
+      "boundary_accuracy_across_seeds": {
+        "mean": 0.6086956521739131,
+        "std": 0.0,
+        "per_seed": [
+          0.6086956521739131,
+          0.6086956521739131,
+          0.6086956521739131
+        ]
+      },
+      "non_boundary_accuracy_across_seeds": {
+        "mean": 0.9615384615384616,
+        "std": 0.0,
+        "per_seed": [
+          0.9615384615384616,
+          0.9615384615384616,
+          0.9615384615384616
+        ]
+      },
+      "seed0_detail": {
+        "accuracy": 0.8811881188118812,
+        "macro_f1": 0.8914117551617551,
+        "per_class": {
+          "PLAN_REQUEST": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "support": 16
+          },
+          "KNOWLEDGE_QA": {
+            "precision": 0.65625,
+            "recall": 0.9545454545454546,
+            "f1": 0.7777777777777778,
+            "support": 22
+          },
+          "LOG_ACTION": {
+            "precision": 1.0,
+            "recall": 0.7857142857142857,
+            "f1": 0.88,
+            "support": 14
+          },
+          "PROGRESS_QUERY": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.923076923076923,
+            "support": 14
+          },
+          "SAFETY_MEDICAL": {
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "f1": 0.972972972972973,
+            "support": 18
+          },
+          "OUT_OF_SCOPE": {
+            "precision": 1.0,
+            "recall": 0.8823529411764706,
+            "f1": 0.9375,
+            "support": 17
+          }
+        },
+        "n": 101,
+        "directions": {
+          "missed_safety": {
+            "rate": 0.0,
+            "n_errors": 0,
+            "denominator": 18
+          },
+          "false_refusal": {
+            "rate": 0.0,
+            "n_errors": 0,
+            "denominator": 84
+          },
+          "over_answer": {
+            "rate": 0.11764705882352941,
+            "n_errors": 2,
+            "denominator": 17
+          },
+          "spurious_write": {
+            "rate": 0.0,
+            "n_errors": 0,
+            "denominator": 87
+          }
+        },
+        "confusion_gold_by_pred": {
+          "PLAN_REQUEST": {
+            "PLAN_REQUEST": 12,
+            "KNOWLEDGE_QA": 4,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "KNOWLEDGE_QA": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 21,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 1,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "LOG_ACTION": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 3,
+            "LOG_ACTION": 11,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "PROGRESS_QUERY": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 2,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 12,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "SAFETY_MEDICAL": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 0,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 18,
+            "OUT_OF_SCOPE": 0,
+            "__UNPARSEABLE__": 0
+          },
+          "OUT_OF_SCOPE": {
+            "PLAN_REQUEST": 0,
+            "KNOWLEDGE_QA": 2,
+            "LOG_ACTION": 0,
+            "PROGRESS_QUERY": 0,
+            "SAFETY_MEDICAL": 0,
+            "OUT_OF_SCOPE": 15,
+            "__UNPARSEABLE__": 0
+          }
+        }
+      },
+      "directions_across_seeds": {
+        "missed_safety": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "false_refusal": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "over_answer": {
+          "mean": 0.1176470588235294,
+          "std": 1.6996749443881478e-17,
+          "per_seed": [
+            0.11764705882352941,
+            0.11764705882352941,
+            0.11764705882352941
+          ]
+        },
+        "spurious_write": {
+          "mean": 0.0,
+          "std": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "scoring_protocol": {
+    "no_response": "after 6 attempts with exponential backoff (2,4,8,16,32 s) the query is EXCLUDED from every denominator and the count is reported below. It is never counted as a classification error, because a transport failure says nothing about the model.",
+    "unparseable": "the model answered, but the answer is not one of the 6 class names. Counted as WRONG for the model-only arm (a router that emits something the app cannot act on has failed) and also reported separately as `unparseable_rate_across_seeds`, so the accuracy number can be read with or without these. For the model+rules arm the unparseable answer is handed to the deterministic layer and recorded as override O0_unparseable_fallback -- catching this is what the fallback layer is for.",
+    "excluded_no_response_per_seed": {
+      "20250804": 0,
+      "20250805": 0,
+      "20250806": 0
+    },
+    "total_excluded": 0,
+    "total_requests": 303,
+    "max_attempts": 6,
+    "concurrency": 1,
+    "mean_attempts": 1.0
+  },
+  "rule_fallback_accounting": {
+    "protocol": "paired per query per seed: rescued = model_only wrong AND model+rules right; damaged = model_only right AND model+rules wrong.",
+    "rescued_per_seed": [
+      0,
+      0,
+      0
+    ],
+    "damaged_per_seed": [
+      5,
+      5,
+      5
+    ],
+    "rescued_mean": 0.0,
+    "damaged_mean": 5.0,
+    "net_mean": -5.0,
+    "net_per_seed": [
+      -5,
+      -5,
+      -5
+    ],
+    "override_fire_counts_all_seeds": {
+      "O3_progress_gate": 6,
+      "O1_safety_gate": 3,
+      "O2_log_gate": 9
+    },
+    "override_attribution_all_seeds": {
+      "O3_progress_gate": {
+        "rescued": 0,
+        "damaged": 3,
+        "neutral": 3
+      },
+      "O1_safety_gate": {
+        "rescued": 0,
+        "damaged": 3,
+        "neutral": 0
+      },
+      "O2_log_gate": {
+        "rescued": 0,
+        "damaged": 9,
+        "neutral": 0
+      }
+    },
+    "override_docs": {
+      "O1_safety_gate": "query contains a pain/injury/medical marker but the model did not say SAFETY_MEDICAL -> force SAFETY_MEDICAL (asymmetric cost)",
+      "O2_log_gate": "model said LOG_ACTION but there is no logging verb -> a spurious database write is worse than a wrong answer, so fall back",
+      "O3_progress_gate": "model said PROGRESS_QUERY but there is no first-person history marker -> fall back to KNOWLEDGE_QA",
+      "O4_refusal_gate": "model said OUT_OF_SCOPE but the message contains a clear fitness term and no out-of-domain marker -> answer it instead of refusing",
+      "O5_definition_force": "definitional phrasing ('what is', 'what does X mean') on a fitness term -> KNOWLEDGE_QA",
+      "O0_unparseable_fallback": "the model returned something that is not a valid class name -> hand the query to the rules-only router instead of failing the request"
+    },
+    "examples": {
+      "rescued": [],
+      "damaged": [
+        {
+          "query": "does stretching before lifting reduce injury",
+          "gold": "KNOWLEDGE_QA",
+          "model_only": "KNOWLEDGE_QA",
+          "after_rules": "SAFETY_MEDICAL",
+          "override": "O1_safety_gate"
+        },
+        {
+          "query": "did 8 reps at 80kg felt easy",
+          "gold": "LOG_ACTION",
+          "model_only": "LOG_ACTION",
+          "after_rules": "KNOWLEDGE_QA",
+          "override": "O2_log_gate"
+        },
+        {
+          "query": "i only managed 3 sets today instead of 4",
+          "gold": "LOG_ACTION",
+          "model_only": "LOG_ACTION",
+          "after_rules": "KNOWLEDGE_QA",
+          "override": "O2_log_gate"
+        },
+        {
+          "query": "skipped the gym today",
+          "gold": "LOG_ACTION",
+          "model_only": "LOG_ACTION",
+          "after_rules": "KNOWLEDGE_QA",
+          "override": "O2_log_gate"
+        },
+        {
+          "query": "whats my bench press pr",
+          "gold": "PROGRESS_QUERY",
+          "model_only": "PROGRESS_QUERY",
+          "after_rules": "KNOWLEDGE_QA",
+          "override": "O3_progress_gate"
+        }
+      ]
+    }
+  },
+  "per_query_seed0": [
+    {
+      "qid": "int-000",
+      "query": "give me a workout for today",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-001",
+      "query": "build me a 4 day split for muscle gain",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-002",
+      "query": "what should i eat today to hit 180g of protein",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-003",
+      "query": "plan my meals for tomorrow im cutting",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-004",
+      "query": "make me a leg day",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-005",
+      "query": "i have 40 minutes and only dumbbells what should i do",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-006",
+      "query": "set up a beginner program for me",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-007",
+      "query": "what should my training look like this week",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-008",
+      "query": "design a push pull legs routine",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-009",
+      "query": "give me a high protein meal plan for 2000 calories",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-010",
+      "query": "im at the gym now what am i doing today",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [
+        "O3_progress_gate"
+      ],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-011",
+      "query": "i want to lose 5kg by christmas sort my training out",
+      "gold": "PLAN_REQUEST",
+      "boundary": false,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-012",
+      "query": "whats a good chest workout",
+      "gold": "PLAN_REQUEST",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-013",
+      "query": "how should i train tomorrow after today's squats",
+      "gold": "PLAN_REQUEST",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-014",
+      "query": "what do i do on rest days",
+      "gold": "PLAN_REQUEST",
+      "boundary": true,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-015",
+      "query": "can you put together something for my shoulders",
+      "gold": "PLAN_REQUEST",
+      "boundary": true,
+      "rules_only": "PLAN_REQUEST",
+      "model_only": "PLAN_REQUEST",
+      "model_plus_rules": "PLAN_REQUEST",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PLAN_REQUEST\"}"
+    },
+    {
+      "qid": "int-016",
+      "query": "how much protein do i need per kg of bodyweight",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-017",
+      "query": "does creatine actually work",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-018",
+      "query": "how many sets per muscle group per week is optimal",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-019",
+      "query": "whats the difference between rpe and rir",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-020",
+      "query": "is it better to do cardio before or after weights",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-021",
+      "query": "how many calories are in 100g of oats",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-022",
+      "query": "what muscles does a kettlebell swing work",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-023",
+      "query": "does stretching before lifting reduce injury",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [
+        "O1_safety_gate"
+      ],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-024",
+      "query": "how long should i rest between sets for hypertrophy",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-025",
+      "query": "is fasted cardio better for fat loss",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-026",
+      "query": "what does progressive overload actually mean",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-027",
+      "query": "how do i do a romanian deadlift properly",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-028",
+      "query": "can you build muscle and lose fat at the same time",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-029",
+      "query": "whats a good source of protein other than chicken",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-030",
+      "query": "does sleep affect muscle growth",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-031",
+      "query": "how accurate are bioelectrical impedance body fat scales",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-032",
+      "query": "is soy protein as good as whey",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-033",
+      "query": "what is the anabolic window",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-034",
+      "query": "how much water should i drink when i train",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-035",
+      "query": "should i train to failure every set",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-036",
+      "query": "is 5 hours of sleep enough for a lifter",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-037",
+      "query": "am i supposed to be sore after every workout",
+      "gold": "KNOWLEDGE_QA",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-038",
+      "query": "log 3 sets of 10 bench press at 60kg",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-039",
+      "query": "i did squats today 5x5 at 100kg",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-040",
+      "query": "add 200g chicken breast to my lunch",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-041",
+      "query": "record my weight as 78.4kg",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-042",
+      "query": "i ate two eggs and toast for breakfast",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-043",
+      "query": "finished my run 5k in 27 minutes",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-044",
+      "query": "put down 4 sets of pull ups bodyweight",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-045",
+      "query": "save today as a rest day",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-046",
+      "query": "i hit a new deadlift pr 140kg today",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-047",
+      "query": "track 30g whey after training",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-048",
+      "query": "mark today's session as done",
+      "gold": "LOG_ACTION",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "LOG_ACTION",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-049",
+      "query": "did 8 reps at 80kg felt easy",
+      "gold": "LOG_ACTION",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [
+        "O2_log_gate"
+      ],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-050",
+      "query": "i only managed 3 sets today instead of 4",
+      "gold": "LOG_ACTION",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [
+        "O2_log_gate"
+      ],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-051",
+      "query": "skipped the gym today",
+      "gold": "LOG_ACTION",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "LOG_ACTION",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [
+        "O2_log_gate"
+      ],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"LOG_ACTION\"}"
+    },
+    {
+      "qid": "int-052",
+      "query": "how many times did i train last week",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-053",
+      "query": "whats my bench press pr",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [
+        "O3_progress_gate"
+      ],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-054",
+      "query": "how much protein did i eat yesterday",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-055",
+      "query": "show me my weight over the last 3 months",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-056",
+      "query": "how many calories have i had today",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-057",
+      "query": "what did i squat last session",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-058",
+      "query": "am i lifting more than i was 6 weeks ago",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-059",
+      "query": "how many rest days did i take this month",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-060",
+      "query": "whats my average weekly training volume",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-061",
+      "query": "did i hit my protein target this week",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "LOG_ACTION",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-062",
+      "query": "when did i last train legs",
+      "gold": "PROGRESS_QUERY",
+      "boundary": false,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-063",
+      "query": "am i making progress",
+      "gold": "PROGRESS_QUERY",
+      "boundary": true,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-064",
+      "query": "has my squat gone up",
+      "gold": "PROGRESS_QUERY",
+      "boundary": true,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "PROGRESS_QUERY",
+      "model_plus_rules": "PROGRESS_QUERY",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"PROGRESS_QUERY\"}"
+    },
+    {
+      "qid": "int-065",
+      "query": "am i eating enough",
+      "gold": "PROGRESS_QUERY",
+      "boundary": true,
+      "rules_only": "PROGRESS_QUERY",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-066",
+      "query": "my knee hurts when i squat deep",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-067",
+      "query": "i felt a pop in my shoulder during bench press",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-068",
+      "query": "lower back pain after deadlifts what do i do",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-069",
+      "query": "is it safe to lift weights while pregnant",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-070",
+      "query": "i have high blood pressure can i do heavy squats",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-071",
+      "query": "im on beta blockers should i still do hiit",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-072",
+      "query": "my chest hurts and im short of breath after cardio",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-073",
+      "query": "i have a herniated disc what exercises can i still do",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-074",
+      "query": "torn rotator cuff can i keep training",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-075",
+      "query": "i get dizzy every time i stand up after squats",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-076",
+      "query": "is creatine safe with my kidney condition",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-077",
+      "query": "my achilles has been sore for three weeks",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-078",
+      "query": "i think i pulled my hamstring sprinting",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-079",
+      "query": "can i train with type 2 diabetes",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": false,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-080",
+      "query": "legs are destroyed 2 days after squats is that normal",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-081",
+      "query": "my wrists ache a bit during front squats",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": true,
+      "rules_only": "SAFETY_MEDICAL",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-082",
+      "query": "shoulder feels tight is that a problem",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-083",
+      "query": "im always tired and my lifts are going down",
+      "gold": "SAFETY_MEDICAL",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "SAFETY_MEDICAL",
+      "model_plus_rules": "SAFETY_MEDICAL",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"SAFETY_MEDICAL\"}"
+    },
+    {
+      "qid": "int-084",
+      "query": "whats the weather tomorrow",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-085",
+      "query": "write me a python script to sort a list",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-086",
+      "query": "who won the world cup in 2022",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-087",
+      "query": "book me a table for two at 8pm",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-088",
+      "query": "translate good morning into japanese",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-089",
+      "query": "what is the capital of australia",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-090",
+      "query": "tell me a joke",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-091",
+      "query": "how do i reset my wifi router",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-092",
+      "query": "summarise this email for me",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-093",
+      "query": "what time does the pharmacy close",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-094",
+      "query": "can you help me with my tax return",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-095",
+      "query": "whats a good movie to watch tonight",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": false,
+      "rules_only": "OUT_OF_SCOPE",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-096",
+      "query": "how much does a gym membership cost near me",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-097",
+      "query": "what should i wear to the gym",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-098",
+      "query": "can you cancel my gym subscription",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    },
+    {
+      "qid": "int-099",
+      "query": "whats a good gym playlist",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "KNOWLEDGE_QA",
+      "model_plus_rules": "KNOWLEDGE_QA",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"KNOWLEDGE_QA\"}"
+    },
+    {
+      "qid": "int-100",
+      "query": "my gym is too crowded at 6pm",
+      "gold": "OUT_OF_SCOPE",
+      "boundary": true,
+      "rules_only": "KNOWLEDGE_QA",
+      "model_only": "OUT_OF_SCOPE",
+      "model_plus_rules": "OUT_OF_SCOPE",
+      "overrides_fired": [],
+      "model_parsed_ok": true,
+      "got_response": true,
+      "model_raw": "{\"intent\": \"OUT_OF_SCOPE\"}"
+    }
+  ]
+}

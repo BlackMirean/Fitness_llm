@@ -1,0 +1,35 @@
+{
+  "n_raw_docs": 3248,
+  "n_chunks": 5659,
+  "chunk_policy": {
+    "size_chars": 900,
+    "overlap_chars": 150,
+    "strategy": "sentence-aware greedy packing"
+  },
+  "raw_by_source": {
+    "wger": 706,
+    "usda_fdc_sr_legacy": 1400,
+    "europepmc": 1142
+  },
+  "chunks_by_source": {
+    "wger": 769,
+    "usda_fdc_sr_legacy": 1400,
+    "europepmc": 3490
+  },
+  "chunks_by_category": {
+    "exercise_technique": 1039,
+    "nutrition_facts": 1400,
+    "training_programming": 909,
+    "nutrition": 719,
+    "recovery": 225,
+    "injury_contraindication": 450,
+    "special_population": 572,
+    "body_composition": 345
+  },
+  "mean_chunk_chars": 626.3,
+  "licences": [
+    "Europe PMC record",
+    "U.S. Government public domain (USDA FoodData Central)",
+    "wger.de open exercise database (AGPL-3.0 project"
+  ]
+}

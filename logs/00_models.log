@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+retry bert-base-uncased OSError("Can't load the model for 'bert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local dire
+retry bert-base-uncased OSError("Can't load the model for 'bert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local dire
+retry bert-base-uncased OSError("Can't load the model for 'bert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local dire
+retry bert-base-uncased OSError("Can't load the model for 'bert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local dire
+retry bert-base-uncased OSError("Can't load the model for 'bert-base-uncased'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local dire
+retry sentence-transformers/all-MiniLM-L6-v2 OSError("Can't load the model for 'sentence-transformers/all-MiniLM-L6-v2'. If you were trying to load it from 'https://huggingface.co/models', make sure you do
+retry sentence-transformers/all-MiniLM-L6-v2 OSError("Can't load the model for 'sentence-transformers/all-MiniLM-L6-v2'. If you were trying to load it from 'https://huggingface.co/models', make sure you do
+retry sentence-transformers/all-MiniLM-L6-v2 OSError("Can't load the model for 'sentence-transformers/all-MiniLM-L6-v2'. If you were trying to load it from 'https://huggingface.co/models', make sure you do
+retry sentence-transformers/all-MiniLM-L6-v2 OSError("Can't load the model for 'sentence-transformers/all-MiniLM-L6-v2'. If you were trying to load it from 'https://huggingface.co/models', make sure you do
+retry sentence-transformers/all-MiniLM-L6-v2 OSError("Can't load the model for 'sentence-transformers/all-MiniLM-L6-v2'. If you were trying to load it from 'https://huggingface.co/models', make sure you do
+retry BAAI/bge-small-en-v1.5 OSError("Can't load the model for 'BAAI/bge-small-en-v1.5'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local
+retry BAAI/bge-small-en-v1.5 OSError("Can't load the model for 'BAAI/bge-small-en-v1.5'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local
+retry BAAI/bge-small-en-v1.5 OSError("Can't load the model for 'BAAI/bge-small-en-v1.5'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local
+retry BAAI/bge-small-en-v1.5 OSError("Can't load the model for 'BAAI/bge-small-en-v1.5'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local
+retry BAAI/bge-small-en-v1.5 OSError("Can't load the model for 'BAAI/bge-small-en-v1.5'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local

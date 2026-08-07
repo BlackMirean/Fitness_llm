@@ -1,0 +1,141 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ cd .
++ PY=python3
++ python3 src/mine_negatives.py --dense sentence-transformers/all-MiniLM-L6-v2 --depth 50 --n_neg 8 --out eval/ce_negatives.jsonl
+train-split chunks available as negatives: 3671
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 16244.77it/s]
+  mined 256/1200
+  mined 512/1200
+  mined 768/1200
+  mined 1024/1200
+  mined 1200/1200
+[write] eval/ce_negatives.jsonl  (1200 rows)
++ for S in 20250804 20250805 20250806
++ python3 src/train_dssm.py --backbone sentence-transformers/all-MiniLM-L6-v2 --objective infonce --unfreeze full --pooling mean --seed 20250804 --out models/dssm_infonce_s20250804
+training pairs: 1200  backbone=sentence-transformers/all-MiniLM-L6-v2  obj=infonce unfreeze=full pooling=mean seed=20250804
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13746.13it/s]
+src/train_dssm.py:147: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable params: 22,713,216 / 22,713,216
+  epoch 0: loss=0.1125  (2s)
+  epoch 1: loss=0.0584  (3s)
+  epoch 2: loss=0.0400  (4s)
+  epoch 3: loss=0.0377  (6s)
+  epoch 4: loss=0.0360  (7s)
+  epoch 5: loss=0.0296  (8s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 12.64it/s]
+[write] models/dssm_infonce_s20250804/train_meta.json
+saved -> models/dssm_infonce_s20250804
++ for S in 20250804 20250805 20250806
++ python3 src/train_dssm.py --backbone sentence-transformers/all-MiniLM-L6-v2 --objective infonce --unfreeze full --pooling mean --seed 20250805 --out models/dssm_infonce_s20250805
+training pairs: 1200  backbone=sentence-transformers/all-MiniLM-L6-v2  obj=infonce unfreeze=full pooling=mean seed=20250805
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15805.56it/s]
+src/train_dssm.py:147: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable params: 22,713,216 / 22,713,216
+  epoch 0: loss=0.1139  (2s)
+  epoch 1: loss=0.0589  (3s)
+  epoch 2: loss=0.0353  (4s)
+  epoch 3: loss=0.0272  (6s)
+  epoch 4: loss=0.0371  (7s)
+  epoch 5: loss=0.0369  (8s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 12.21it/s]
+[write] models/dssm_infonce_s20250805/train_meta.json
+saved -> models/dssm_infonce_s20250805
++ for S in 20250804 20250805 20250806
++ python3 src/train_dssm.py --backbone sentence-transformers/all-MiniLM-L6-v2 --objective infonce --unfreeze full --pooling mean --seed 20250806 --out models/dssm_infonce_s20250806
+training pairs: 1200  backbone=sentence-transformers/all-MiniLM-L6-v2  obj=infonce unfreeze=full pooling=mean seed=20250806
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14740.96it/s]
+src/train_dssm.py:147: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable params: 22,713,216 / 22,713,216
+  epoch 0: loss=0.1034  (1s)
+  epoch 1: loss=0.0494  (3s)
+  epoch 2: loss=0.0336  (4s)
+  epoch 3: loss=0.0384  (5s)
+  epoch 4: loss=0.0389  (7s)
+  epoch 5: loss=0.0378  (8s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 12.21it/s]
+[write] models/dssm_infonce_s20250806/train_meta.json
+saved -> models/dssm_infonce_s20250806
++ python3 src/train_dssm.py --backbone bert-base-uncased --objective pairwise --unfreeze pooler_only --pooling pooler --seed 20250804 --out models/dssm_orig_pairwise
+training pairs: 1200  backbone=bert-base-uncased  obj=pairwise unfreeze=pooler_only pooling=pooler seed=20250804
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14837.46it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+trainable params: 590,592 / 109,482,240
+Traceback (most recent call last):
+  File "src/train_dssm.py", line 164, in <module>
+    main()
+  File "src/train_dssm.py", line 141, in main
+    loss = bce(torch.sigmoid(sim.float() / model.t).clamp(1e-6, 1 - 1e-6), y)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lib/python3.12/site-packages/torch/nn/modules/loss.py", line 706, in forward
+    return F.binary_cross_entropy(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lib/python3.12/site-packages/torch/nn/functional.py", line 3530, in binary_cross_entropy
+    return torch._C._nn.binary_cross_entropy(input, target, weight, reduction_enum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: torch.nn.functional.binary_cross_entropy and torch.nn.BCELoss are unsafe to autocast.
+Many models use a sigmoid layer right before the binary cross entropy layer.
+In this case, combine the two layers using torch.nn.functional.binary_cross_entropy_with_logits
+or torch.nn.BCEWithLogitsLoss.  binary_cross_entropy_with_logits and BCEWithLogits are
+safe to autocast.
++ exit 1

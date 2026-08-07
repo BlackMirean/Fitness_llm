@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Corpus text is not redistributed. See DATA.md; rebuild with src/build_corpus.py.
+corpus/corpus.jsonl
+corpus/raw_docs.jsonl
+corpus/_usda.zip
+
+# Trained encoders and rerankers: rebuilt by run_all.sh
+models/
+*.pt
+*.safetensors
+
+.DS_Store
+.env

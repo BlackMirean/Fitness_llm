@@ -1,0 +1,85 @@
+== wger ==
+  muscles=15 equipment=12 categories=8
+  wger page 5, docs=434
+  wger docs: 706
+== USDA FoodData Central (SR Legacy) ==
+  parsing FoodData_Central_sr_legacy_food_json_2018-04.json ...
+  7793 foods in release
+  USDA docs: 1400
+== Europe PMC ==
+  [training_programming] resistance training volume hypertrophy +70
+  [training_programming] periodization strength training progra +2
+  [training_programming] training frequency muscle hypertrophy  +44
+  [training_programming] progressive overload resistance exerci +47
+  [training_programming] rest interval between sets strength    +59
+  [training_programming] repetitions in reserve RPE resistance  +12
+  [training_programming] concurrent training endurance strength +10
+  [training_programming] high intensity interval training fat l +53
+  [exercise_technique] squat biomechanics knee joint load     +29
+  [exercise_technique] deadlift lumbar spine kinematics       +0
+  [exercise_technique] bench press electromyography pectorali +7
+  [exercise_technique] range of motion resistance training ad +50
+  [nutrition] protein intake muscle protein synthesi +44
+  [nutrition] energy deficit body composition athlet +29
+  [nutrition] carbohydrate periodization endurance p +3
+  [nutrition] creatine monohydrate supplementation s +7
+  [nutrition] caffeine supplementation exercise perf +59
+  [nutrition] protein timing distribution leucine th +19
+  [nutrition] hydration fluid balance exercise       +59
+  [nutrition] vitamin D deficiency athletes muscle f +10
+  [nutrition] omega-3 supplementation muscle recover +15
+  [recovery] delayed onset muscle soreness recovery +26
+  [recovery] sleep quality athletic performance rec +38
+  [recovery] overtraining syndrome markers athletes +1
+  [recovery] stretching foam rolling recovery muscl +10
+  [injury_contraindication] anterior cruciate ligament injury prev +57
+  [injury_contraindication] rotator cuff tendinopathy exercise reh +7
+  [injury_contraindication] low back pain exercise therapy lifting +22
+  [injury_contraindication] patellofemoral pain syndrome exercise  +37
+  [injury_contraindication] resistance training contraindication h +21
+  [injury_contraindication] achilles tendinopathy loading programm +0
+  [special_population] resistance training older adults sarco +28
+  [special_population] exercise pregnancy safety guidelines   +62
+  [special_population] resistance training adolescents youth  +24
+  [special_population] exercise type 2 diabetes glycaemic con +63
+  [body_composition] body composition measurement bioelectr +59
+  [body_composition] weight loss maintenance behaviour phys +59
+  EuropePMC docs: 1142
+[write] corpus/raw_docs.jsonl  (3248 rows)
+[write] corpus/corpus.jsonl  (5659 rows)
+[write] corpus/corpus_stats.json
+{
+  "n_raw_docs": 3248,
+  "n_chunks": 5659,
+  "chunk_policy": {
+    "size_chars": 900,
+    "overlap_chars": 150,
+    "strategy": "sentence-aware greedy packing"
+  },
+  "raw_by_source": {
+    "wger": 706,
+    "usda_fdc_sr_legacy": 1400,
+    "europepmc": 1142
+  },
+  "chunks_by_source": {
+    "wger": 769,
+    "usda_fdc_sr_legacy": 1400,
+    "europepmc": 3490
+  },
+  "chunks_by_category": {
+    "exercise_technique": 1039,
+    "nutrition_facts": 1400,
+    "training_programming": 909,
+    "nutrition": 719,
+    "recovery": 225,
+    "injury_contraindication": 450,
+    "special_population": 572,
+    "body_composition": 345
+  },
+  "mean_chunk_chars": 626.3,
+  "licences": [
+    "Europe PMC record",
+    "U.S. Government public domain (USDA FoodData Central)",
+    "wger.de open exercise database (AGPL-3.0 project"
+  ]
+}

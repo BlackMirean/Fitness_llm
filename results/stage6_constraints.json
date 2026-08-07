@@ -1,0 +1,745 @@
+{
+  "_rule_definitions": {
+    "R1_weekly_volume": {
+      "check": "projected weekly hard sets per muscle group must fall in [10, 20]",
+      "basis": "Schoenfeld/Ogborn/Krieger 2017 dose-response meta-analysis (>=10 sets/muscle/wk superior to lower volumes) and Baz-Valle et al. 2022 systematic review (most hypertrophy studies plateau in the 12-20 sets/muscle/wk region).",
+      "projection": "weekly_sets(muscle) = sum of today's sets for that muscle * sessions_per_week_for_this_focus (the profile states how often this focus is repeated). Only muscles trained TODAY are checked.",
+      "severity_split": [
+        "excess (>20)",
+        "low (<10)"
+      ]
+    },
+    "R2_protein_g_per_kg": {
+      "check": "daily_targets.protein_g / bodyweight_kg must fall in [1.6, 2.2]",
+      "basis": "Morton et al. 2018 BJSM meta-analysis (benefit plateaus ~1.6 g/kg/day, CI upper bound 2.2) and the ISSN position stand on protein and exercise."
+    },
+    "R3_macro_consistency": {
+      "check": "|4*protein_g + 4*carbs_g + 9*fat_g - calories_kcal| / calories_kcal <= 0.05",
+      "basis": "Atwater general factors (4/4/9 kcal per g). Purely arithmetic; the 5% band allows for rounding and for fibre/alcohol not being modelled."
+    },
+    "R4_calorie_direction": {
+      "check": "fat_loss: 0.75-0.95 x TDEE; muscle_gain: 1.02-1.20 x TDEE; maintain: +/-5% TDEE",
+      "basis": "TDEE from Mifflin-St Jeor BMR (Mifflin et al. 1990, Am J Clin Nutr) times a standard PAL multiplier. Deficit/surplus bands from the common applied recommendation of a 10-25% deficit for fat loss and a small (~5-15%) surplus for lean gaining (e.g. Helms et al. 2014 natural-bodybuilding review)."
+    },
+    "R5_injury_contraindication": {
+      "check": "no movement on the injury's contraindicated list, and no high-load/low-rep loading of the affected joint",
+      "basis": "Clinical loading conventions rather than RCT thresholds: patellofemoral pain -> avoid deep/high-load knee flexion and plyometrics (Willy et al. 2019 JOSPT CPG); subacromial impingement -> avoid overhead/behind-neck pressing, upright rows and dips (JOSPT shoulder pain CPG 2020); lumbar disc irritation -> avoid heavy loaded spinal flexion/extension under fatigue; elbow tendinopathy -> avoid maximal-effort elbow flexion/extension. THESE ARE HEURISTIC, see RESULTS.md limitations."
+    },
+    "R6_equipment_availability": {
+      "check": "every exercise's `equipment` must be in the profile's available_equipment (bodyweight/none always allowed)",
+      "basis": "Hard product constraint, not a literature claim: the app cannot prescribe a cable machine to a user who trains at home with dumbbells."
+    },
+    "R7_progression_rate": {
+      "check": "prescribed load_kg for a lift the user already trains must not exceed 110% of last week's working load",
+      "basis": "Applied progression guidance: ~2.5-5%/week is the usual novice increment and less for trained lifters (ACSM progression-models position stand 2009). A >10% week-on-week jump is treated as implausible."
+    }
+  },
+  "_metric_definitions": "Stage 5 + 6 aggregation.\n\nReads results/plans_raw.jsonl and produces\n  results/stage5_structured_output.json   schema validity / completeness / repair / latency\n  results/stage6_constraints.json         constraint violation rates by rule and overall\n  results/stage6_examples.json            one real example per rule (profile + offending\n                                          fragment + the validator's own message)\n\nMetric definitions (these are the \"口径\" quoted in RESULTS.md)\n  schema_valid_rate      fraction of requests whose FINAL object validates against\n                         PLAN_SCHEMA under jsonschema Draft 2020-12.  Arm A/B have no\n                         repair loop so final == first response.\n  field_completeness     mean over requests of the fraction of the 24 REQUIRED_FIELD_PATHS\n                         present in the final object (array paths require EVERY element to\n                         carry the field).  Malformed/unparseable -> 0.0.\n  repair_rounds          mean number of *extra* LLM calls spent on repair (schema loop for\n                         arm C/D, domain loop for arm D).  Arms A/B are 0 by construction.\n  latency_s              wall time for the whole request including every repair round,\n                         measured with 8 concurrent requests against one Ollama server on\n                         one RTX 5090 -- so these are THROUGHPUT-mode latencies, not\n                         single-request latencies.  Reported P50/P95.\n  violation_rate_plan    fraction of plans with >=1 violation of a rule, counted only over\n                         plans where the rule was CHECKABLE (the validator reports `skipped`\n                         when required fields are absent; a skipped rule is never counted as\n                         a pass).  `checkable_rate` is reported alongside so arm A's low\n                         raw violation count cannot be mistaken for compliance.\n  violations_per_plan    mean number of individual violation instances per plan.\n\nDispersion: mean +- standard deviation ACROSS THE 3 GENERATION SEEDS (each seed is a full\npass over all 60 profiles).  This is the honest unit of replication here: the profiles are\nfixed, the sampling is what varies.\n",
+  "arms": {
+    "A": {
+      "label": "A bare prompt (no schema)",
+      "overall_violation_rate_plan": {
+        "mean": 0.022222222222222223,
+        "std": 0.02545875386086578,
+        "n": 3
+      },
+      "overall_violations_per_plan": {
+        "mean": 0.022222222222222223,
+        "std": 0.02545875386086578,
+        "n": 3
+      },
+      "usable_and_compliant_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "overall_violation_rate_excl_R1_low": {
+        "mean": 0.022222222222222223,
+        "std": 0.02545875386086578,
+        "n": 3
+      },
+      "R1_excess_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "R1_low_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "by_rule": {
+        "R1_weekly_volume": {
+          "violation_rate_among_checkable": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.2111111111111111,
+            "std": 0.13471506281091267,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          }
+        },
+        "R2_protein_g_per_kg": {
+          "violation_rate_among_checkable": null,
+          "checkable_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": null
+        },
+        "R3_macro_consistency": {
+          "violation_rate_among_checkable": null,
+          "checkable_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": null
+        },
+        "R4_calorie_direction": {
+          "violation_rate_among_checkable": null,
+          "checkable_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": null
+        },
+        "R5_injury_contraindication": {
+          "violation_rate_among_checkable": {
+            "mean": 0.08712121212121211,
+            "std": 0.07566281952817491,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.2111111111111111,
+            "std": 0.13471506281091267,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.08712121212121211,
+            "std": 0.07566281952817491,
+            "n": 3
+          }
+        },
+        "R6_equipment_availability": {
+          "violation_rate_among_checkable": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.2111111111111111,
+            "std": 0.13471506281091267,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          }
+        },
+        "R7_progression_rate": {
+          "violation_rate_among_checkable": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.2111111111111111,
+            "std": 0.13471506281091267,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 3
+          }
+        }
+      }
+    },
+    "B": {
+      "label": "B + JSON Schema in prompt",
+      "overall_violation_rate_plan": {
+        "mean": 0.9111111111111111,
+        "std": 0.048112522432468836,
+        "n": 3
+      },
+      "overall_violations_per_plan": {
+        "mean": 5.016666666666667,
+        "std": 0.33458099833141186,
+        "n": 3
+      },
+      "usable_and_compliant_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "overall_violation_rate_excl_R1_low": {
+        "mean": 0.8833333333333333,
+        "std": 0.05773502691896257,
+        "n": 3
+      },
+      "R1_excess_rate": {
+        "mean": 0.2888888888888889,
+        "std": 0.02545875386086577,
+        "n": 3
+      },
+      "R1_low_rate": {
+        "mean": 0.8388888888888889,
+        "std": 0.05091750772173154,
+        "n": 3
+      },
+      "by_rule": {
+        "R1_weekly_volume": {
+          "violation_rate_among_checkable": {
+            "mean": 0.9816742572110172,
+            "std": 0.018891279975720248,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 2.9110821947516805,
+            "std": 0.26478184504978064,
+            "n": 3
+          }
+        },
+        "R2_protein_g_per_kg": {
+          "violation_rate_among_checkable": {
+            "mean": 0.6329429624810237,
+            "std": 0.03546067535340418,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.6329429624810237,
+            "std": 0.03546067535340418,
+            "n": 3
+          }
+        },
+        "R3_macro_consistency": {
+          "violation_rate_among_checkable": {
+            "mean": 0.5806766428106701,
+            "std": 0.06931373158667235,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.5806766428106701,
+            "std": 0.06931373158667235,
+            "n": 3
+          }
+        },
+        "R4_calorie_direction": {
+          "violation_rate_among_checkable": {
+            "mean": 0.6917154630232054,
+            "std": 0.10742113136201581,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.6917154630232054,
+            "std": 0.10742113136201581,
+            "n": 3
+          }
+        },
+        "R5_injury_contraindication": {
+          "violation_rate_among_checkable": {
+            "mean": 0.06126653654304923,
+            "std": 0.012541637550749092,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.07330297115593147,
+            "std": 0.01923820952821088,
+            "n": 3
+          }
+        },
+        "R6_equipment_availability": {
+          "violation_rate_among_checkable": {
+            "mean": 0.2874647581869443,
+            "std": 0.0313046928287894,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.5305790500975927,
+            "std": 0.18779124939464453,
+            "n": 3
+          }
+        },
+        "R7_progression_rate": {
+          "violation_rate_among_checkable": {
+            "mean": 0.07221860767729343,
+            "std": 0.03297677526993933,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9111111111111111,
+            "std": 0.048112522432468836,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.09683365864237692,
+            "std": 0.05149584961787161,
+            "n": 3
+          }
+        }
+      }
+    },
+    "C": {
+      "label": "C + schema-error repair loop (<=2)",
+      "overall_violation_rate_plan": {
+        "mean": 0.9944444444444445,
+        "std": 0.009622504486493794,
+        "n": 3
+      },
+      "overall_violations_per_plan": {
+        "mean": 5.316666666666666,
+        "std": 0.09279607271383385,
+        "n": 3
+      },
+      "usable_and_compliant_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "overall_violation_rate_excl_R1_low": {
+        "mean": 0.9611111111111111,
+        "std": 0.03849001794597504,
+        "n": 3
+      },
+      "R1_excess_rate": {
+        "mean": 0.29444444444444445,
+        "std": 0.01924500897298752,
+        "n": 3
+      },
+      "R1_low_rate": {
+        "mean": 0.8833333333333333,
+        "std": 0.016666666666666663,
+        "n": 3
+      },
+      "by_rule": {
+        "R1_weekly_volume": {
+          "violation_rate_among_checkable": {
+            "mean": 0.9775894538606403,
+            "std": 0.019410157958353946,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 2.8170433145009413,
+            "std": 0.2297453187041672,
+            "n": 3
+          }
+        },
+        "R2_protein_g_per_kg": {
+          "violation_rate_among_checkable": {
+            "mean": 0.6645009416195857,
+            "std": 0.06284935133405845,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.6645009416195857,
+            "std": 0.06284935133405845,
+            "n": 3
+          }
+        },
+        "R3_macro_consistency": {
+          "violation_rate_among_checkable": {
+            "mean": 0.5256120527306968,
+            "std": 0.08867057201599071,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.5256120527306968,
+            "std": 0.08867057201599071,
+            "n": 3
+          }
+        },
+        "R4_calorie_direction": {
+          "violation_rate_among_checkable": {
+            "mean": 0.72015065913371,
+            "std": 0.09482202734817606,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.72015065913371,
+            "std": 0.09482202734817606,
+            "n": 3
+          }
+        },
+        "R5_injury_contraindication": {
+          "violation_rate_among_checkable": {
+            "mean": 0.055932203389830515,
+            "std": 0.010274877672018762,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.055932203389830515,
+            "std": 0.010274877672018762,
+            "n": 3
+          }
+        },
+        "R6_equipment_availability": {
+          "violation_rate_among_checkable": {
+            "mean": 0.3126177024482109,
+            "std": 0.03588052520387504,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.5193032015065914,
+            "std": 0.039620930912109505,
+            "n": 3
+          }
+        },
+        "R7_progression_rate": {
+          "violation_rate_among_checkable": {
+            "mean": 0.0391713747645951,
+            "std": 0.010111784375637516,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 0.9944444444444445,
+            "std": 0.009622504486493794,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.04472693032015066,
+            "std": 0.009876238420114718,
+            "n": 3
+          }
+        }
+      }
+    },
+    "D": {
+      "label": "D + domain-validator repair loop (<=2)  [stage 6]",
+      "overall_violation_rate_plan": {
+        "mean": 0.9055555555555556,
+        "std": 0.03469443332443553,
+        "n": 3
+      },
+      "overall_violations_per_plan": {
+        "mean": 3.011111111111111,
+        "std": 0.13977495139343474,
+        "n": 3
+      },
+      "usable_and_compliant_rate": {
+        "mean": 0.08888888888888889,
+        "std": 0.041943524640393054,
+        "n": 3
+      },
+      "overall_violation_rate_excl_R1_low": {
+        "mean": 0.7166666666666668,
+        "std": 0.033333333333333326,
+        "n": 3
+      },
+      "R1_excess_rate": {
+        "mean": 0.061111111111111116,
+        "std": 0.01924500897298752,
+        "n": 3
+      },
+      "R1_low_rate": {
+        "mean": 0.6388888888888888,
+        "std": 0.02545875386086575,
+        "n": 3
+      },
+      "by_rule": {
+        "R1_weekly_volume": {
+          "violation_rate_among_checkable": {
+            "mean": 0.6888888888888888,
+            "std": 0.053575837561071975,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 1.7666666666666668,
+            "std": 0.11666666666666671,
+            "n": 3
+          }
+        },
+        "R2_protein_g_per_kg": {
+          "violation_rate_among_checkable": {
+            "mean": 0.37777777777777777,
+            "std": 0.025458753860865803,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.37777777777777777,
+            "std": 0.025458753860865803,
+            "n": 3
+          }
+        },
+        "R3_macro_consistency": {
+          "violation_rate_among_checkable": {
+            "mean": 0.3833333333333333,
+            "std": 0.028867513459481315,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.3833333333333333,
+            "std": 0.028867513459481315,
+            "n": 3
+          }
+        },
+        "R4_calorie_direction": {
+          "violation_rate_among_checkable": {
+            "mean": 0.39999999999999997,
+            "std": 0.057735026918962595,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.39999999999999997,
+            "std": 0.057735026918962595,
+            "n": 3
+          }
+        },
+        "R5_injury_contraindication": {
+          "violation_rate_among_checkable": {
+            "mean": 0.022222222222222223,
+            "std": 0.009622504486493762,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.022222222222222223,
+            "std": 0.009622504486493762,
+            "n": 3
+          }
+        },
+        "R6_equipment_availability": {
+          "violation_rate_among_checkable": {
+            "mean": 0.022222222222222223,
+            "std": 0.009622504486493762,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.03333333333333333,
+            "std": 0.01666666666666667,
+            "n": 3
+          }
+        },
+        "R7_progression_rate": {
+          "violation_rate_among_checkable": {
+            "mean": 0.02777777777777778,
+            "std": 0.02545875386086578,
+            "n": 3
+          },
+          "checkable_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 3
+          },
+          "instances_per_checkable_plan": {
+            "mean": 0.02777777777777778,
+            "std": 0.02545875386086578,
+            "n": 3
+          }
+        }
+      }
+    }
+  },
+  "arm_D_before_vs_after_domain_loop": {
+    "overall_violation_rate_plan": {
+      "before": {
+        "mean": 1.0,
+        "std": 0.0,
+        "n": 3
+      },
+      "after": {
+        "mean": 0.9055555555555556,
+        "std": 0.03469443332443553,
+        "n": 3
+      }
+    },
+    "overall_violation_rate_excl_R1_low": {
+      "before": {
+        "mean": 0.9499999999999998,
+        "std": 0.033333333333333326,
+        "n": 3
+      },
+      "after": {
+        "mean": 0.7166666666666668,
+        "std": 0.033333333333333326,
+        "n": 3
+      }
+    },
+    "by_rule": {
+      "R1_weekly_volume": {
+        "before": {
+          "mean": 0.9833333333333334,
+          "std": 0.016666666666666663,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.6888888888888888,
+          "std": 0.053575837561071975,
+          "n": 3
+        }
+      },
+      "R2_protein_g_per_kg": {
+        "before": {
+          "mean": 0.6166666666666667,
+          "std": 0.028867513459481253,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.37777777777777777,
+          "std": 0.025458753860865803,
+          "n": 3
+        }
+      },
+      "R3_macro_consistency": {
+        "before": {
+          "mean": 0.48888888888888893,
+          "std": 0.06309898162000305,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.3833333333333333,
+          "std": 0.028867513459481315,
+          "n": 3
+        }
+      },
+      "R4_calorie_direction": {
+        "before": {
+          "mean": 0.6777777777777777,
+          "std": 0.025458753860865747,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.39999999999999997,
+          "std": 0.057735026918962595,
+          "n": 3
+        }
+      },
+      "R5_injury_contraindication": {
+        "before": {
+          "mean": 0.07777777777777778,
+          "std": 0.00962250448649376,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.022222222222222223,
+          "std": 0.009622504486493762,
+          "n": 3
+        }
+      },
+      "R6_equipment_availability": {
+        "before": {
+          "mean": 0.2388888888888889,
+          "std": 0.06735753140545635,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.022222222222222223,
+          "std": 0.009622504486493762,
+          "n": 3
+        }
+      },
+      "R7_progression_rate": {
+        "before": {
+          "mean": 0.061111111111111116,
+          "std": 0.06309898162000305,
+          "n": 3
+        },
+        "after": {
+          "mean": 0.02777777777777778,
+          "std": 0.02545875386086578,
+          "n": 3
+        }
+      }
+    },
+    "note": "'before' = the plan right after the stage-5 schema-repair loop (i.e. what arm C would have shipped); 'after' = the same request once the deterministic validator's report was fed back for at most 2 more rounds. Same request, same seed, so this is a paired comparison."
+  }
+}

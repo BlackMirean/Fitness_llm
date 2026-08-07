@@ -1,0 +1,199 @@
+++ export no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ no_proxy=localhost,127.0.0.1,modelscope.com,aliyuncs.com,tencentyun.com,wisemodel.cn
+++ export http_proxy=http://172.20.0.113:12798
+++ http_proxy=http://172.20.0.113:12798
+++ export https_proxy=http://172.20.0.113:12798
+++ https_proxy=http://172.20.0.113:12798
+++ export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+++ export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+++ echo '设置成功!'
+设置成功!
+++ echo '注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*'
+注意：
+1. 仅限学术用途和加速访问github/huggingface，不承诺稳定性
+2. 开启加速后对访问其他资源如pip源等会*更慢*
++ export HF_HUB_OFFLINE=1
++ HF_HUB_OFFLINE=1
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ cd .
++ PY=python3
++ python3 src/train_dssm.py --backbone bert-base-uncased --objective pairwise --unfreeze pooler_only --pooling pooler --seed 20250804 --out models/dssm_orig_pairwise
+training pairs: 1200  backbone=bert-base-uncased  obj=pairwise unfreeze=pooler_only pooling=pooler seed=20250804
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16357.99it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+src/train_dssm.py:148: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable params: 590,592 / 109,482,240
+  epoch 0: loss=7.2203  (1s)
+  epoch 1: loss=7.4837  (2s)
+  epoch 2: loss=7.3439  (3s)
+  epoch 3: loss=6.7181  (4s)
+  epoch 4: loss=6.8991  (5s)
+  epoch 5: loss=6.4679  (6s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.80it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.80it/s]
+[write] models/dssm_orig_pairwise/train_meta.json
+saved -> models/dssm_orig_pairwise
++ python3 src/train_dssm.py --backbone bert-base-uncased --objective infonce --unfreeze full --pooling pooler --seed 20250804 --out models/dssm_bertbase_infonce
+training pairs: 1200  backbone=bert-base-uncased  obj=infonce unfreeze=full pooling=pooler seed=20250804
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14781.49it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+src/train_dssm.py:148: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable params: 109,482,240 / 109,482,240
+  epoch 0: loss=4.1658  (3s)
+  epoch 1: loss=3.3651  (5s)
+  epoch 2: loss=3.0178  (8s)
+  epoch 3: loss=2.5244  (10s)
+  epoch 4: loss=2.2616  (12s)
+  epoch 5: loss=2.1840  (15s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.69it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.69it/s]
+[write] models/dssm_bertbase_infonce/train_meta.json
+saved -> models/dssm_bertbase_infonce
++ for S in 20250804 20250805 20250806
++ python3 src/train_ce.py --backbone bert-base-uncased --negatives eval/ce_negatives.jsonl --unfreeze layer11 --seed 20250804 --out models/ce_layer11_s20250804
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15000.39it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+src/train_ce.py:100: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable 7,680,002/109,483,778  unfreeze=layer11
+CE examples: 6000 (1200 pos)
+  epoch 0: loss=0.4929 (6s)
+  epoch 1: loss=0.3716 (11s)
+  epoch 2: loss=0.3574 (16s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.87it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.87it/s]
+[write] models/ce_layer11_s20250804/train_meta.json
+saved -> models/ce_layer11_s20250804
++ for S in 20250804 20250805 20250806
++ python3 src/train_ce.py --backbone bert-base-uncased --negatives eval/ce_negatives.jsonl --unfreeze layer11 --seed 20250805 --out models/ce_layer11_s20250805
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14249.05it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+src/train_ce.py:100: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable 7,680,002/109,483,778  unfreeze=layer11
+CE examples: 6000 (1200 pos)
+  epoch 0: loss=0.4913 (6s)
+  epoch 1: loss=0.3704 (11s)
+  epoch 2: loss=0.3518 (16s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.94it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.94it/s]
+[write] models/ce_layer11_s20250805/train_meta.json
+saved -> models/ce_layer11_s20250805
++ for S in 20250804 20250805 20250806
++ python3 src/train_ce.py --backbone bert-base-uncased --negatives eval/ce_negatives.jsonl --unfreeze layer11 --seed 20250806 --out models/ce_layer11_s20250806
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9823.07it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+src/train_ce.py:100: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+trainable 7,680,002/109,483,778  unfreeze=layer11
+CE examples: 6000 (1200 pos)
+  epoch 0: loss=0.5137 (6s)
+  epoch 1: loss=0.3746 (11s)
+  epoch 2: loss=0.3579 (16s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.91it/s]
+[write] models/ce_layer11_s20250806/train_meta.json
+saved -> models/ce_layer11_s20250806
++ echo STAGE2_TRAIN_DONE
+STAGE2_TRAIN_DONE
